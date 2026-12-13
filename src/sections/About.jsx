@@ -1,6 +1,10 @@
+'use client';
+
 import React, { useState } from "react";
-import Globe from "react-globe.gl";
+import dynamic from "next/dynamic";
 import Button from "../components/Button";
+
+const Globe = dynamic(() => import("react-globe.gl"), { ssr: false });
 
 const About = () => {
     const [hasCopied, setHasCopied] = useState(false)

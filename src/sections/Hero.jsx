@@ -1,3 +1,5 @@
+'use client';
+
 import { Canvas } from "@react-three/fiber";
 import MySetup from "./../components/MySetup";
 import CanvasLoader from "./../components/CanvasLoader";

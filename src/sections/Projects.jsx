@@ -1,3 +1,5 @@
+'use client';
+
 import React, { Suspense, useState } from "react";
 import { myProjects } from "../constants";
 import { Canvas } from "@react-three/fiber";

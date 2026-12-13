@@ -1,3 +1,5 @@
+'use client';
+
 import { Canvas } from "@react-three/fiber";
 import React, { Suspense, useState } from "react";
 import { workExperiences } from "../constants";
@@ -6,7 +8,7 @@ import CanvasLoader from "./../components/CanvasLoader";
 import Character from "./../components/Character";
 
 const Experience = () => {
-  // const [animationName, setAnimationName] = useState("idle");
+  const [, setAnimationName] = useState("idle");
   return (
     <section className="c-space my-20">
       <div className="w-full text-white-600">
@@ -40,9 +42,9 @@ const Experience = () => {
                   <div
                     key={id}
                     className="work-content_container group "
-                    onClick={() => setAnimationName(animation.toLowerCase())}
+                    onClick={() => setAnimationName((animation ?? "idle").toLowerCase())}
                     onPointerOver={() =>
-                      setAnimationName(animation.toLowerCase())
+                      setAnimationName((animation ?? "idle").toLowerCase())
                     }
                     onPointerOut={() => setAnimationName("idle")}
                   >

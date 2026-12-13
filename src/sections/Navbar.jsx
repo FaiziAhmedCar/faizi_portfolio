@@ -1,4 +1,7 @@
+'use client';
+
 import { useState } from "react";
+import Link from "next/link";
 import { navLinks } from "../constants/index.js";
 
 const NavItems = () => {
@@ -26,7 +29,7 @@ const Navbar = () => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-black/90">
       <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between py-5 mx-auto c-space ">
-          <a
+          <Link
             href="/"
             className="text-neutral-400 hover:text-white font-bold text-xl transition-colors "
           >
@@ -36,7 +39,7 @@ const Navbar = () => {
               className="w-10 h-10 sm:w-14 sm:h-14  md:w-20 md:h-20 md:hover:w-24 md:hover:h-24 rounded-lg
                 transition-all"
             />
-          </a>
+          </Link>
           <button
             onClick={toggleMenu}
             className="text-neutral-400 hover:text-white focus:outline-none 
