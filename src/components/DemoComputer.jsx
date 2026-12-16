@@ -2,13 +2,14 @@ import React, { useEffect } from "react";
 import { useGLTF, useVideoTexture } from "@react-three/drei";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { cloudifyUrl } from "../lib/cloudify";
 
 const DemoComputer = (props) => {
   const group = React.useRef();
-  const { nodes, materials} = useGLTF("./models/computer.glb");
+  const { nodes, materials} = useGLTF(cloudifyUrl("./models/computer.glb"));
 
   const txt = useVideoTexture(
-    props.texture ? props.texture : "/textures/project/project1.mp4",
+    props.texture ? props.texture : cloudifyUrl("/textures/project/project1.mp4"),
     { loop: true }
   );
   useEffect(() => {
@@ -1000,6 +1001,6 @@ const DemoComputer = (props) => {
   );
 };
 
-useGLTF.preload("./models/computer.glb");
+useGLTF.preload(cloudifyUrl("./models/computer.glb"));
 
 export default DemoComputer;

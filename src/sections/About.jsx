@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
 import Button from "../components/Button";
+import { cloudifyUrl } from "../lib/cloudify";
 
 const Globe = dynamic(() => import("react-globe.gl"), { ssr: false });
 
@@ -22,7 +23,7 @@ const About = () => {
         <div className="col-span-1 xl:row-span-3 ">
           <div className="grid-container">
             <img
-              src="./assets/grid1.png"
+              src={cloudifyUrl("./assets/grid1.png")}
               alt="grid-1"
               className="w-full sm:h-[276px] h-fit object-contain"
             />
@@ -35,7 +36,7 @@ const About = () => {
         <div className="col-span-1 xl:row-span-3">
           <div className="grid-container">
             <img
-              src="./assets/grid2.png"
+              src={cloudifyUrl("./assets/grid2.png")}
               alt="grid-2"
               className="w-full sm:w-[276px] h-fit object-contain"
             />
@@ -90,7 +91,7 @@ const About = () => {
         </div>
         <div className="xl:col-span-2  xl:row-span-3" >
             <div className="grid-container" >
-                <img src="./assets/grid3.png" alt="grid-3" className="w-full sm:h-[266px] h-fit object-contain " />
+                <img src={cloudifyUrl("./assets/grid3.png")} alt="grid-3" className="w-full sm:h-[266px] h-fit object-contain " />
                 <div>
                     <p className="grid-headtext"  >My Passion for Coding</p>
                     <p className="grid-subtext" >Coding is more than just writing lines of code—it’s about solving problems, building innovative solutions, and creating seamless digital experiences. I love transforming ideas into functional applications, exploring new technologies, and continuously learning. Every project challenges me to think creatively and push the boundaries of what's possible.</p>
@@ -99,11 +100,11 @@ const About = () => {
         </div>
         <div className="xl:col-span-1 xl:row-span-2">
             <div className="grid-container" >
-                <img src="./assets/grid4.png" alt="grid-4" className="w-full md:h-[126px] sm:h-[276px] h-fit object-cover sm:object-top" />
+                <img src={cloudifyUrl("./assets/grid4.png")} alt="grid-4" className="w-full md:h-[126px] sm:h-[276px] h-fit object-cover sm:object-top" />
                 <div className="space-y-2 flex flex-col items-center justify-center" >
                     <p className="grid-subtext  " >Contact Me</p>
                     <div className="copy-container" onClick={handleCopy} >
-                <img src={hasCopied ? "./assets/tick.svg" : "./assets/copy.svg"} alt="copy" />
+                <img src={cloudifyUrl(hasCopied ? "./assets/tick.svg" : "./assets/copy.svg")} alt="copy" />
                 <p className="lg:text-xl md:text-lg font-medium text-gray_gradient text-white" >faiziahmedcar@gmail.com</p>
                     </div>
                     

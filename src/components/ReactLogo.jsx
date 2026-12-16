@@ -1,8 +1,9 @@
 import React from "react";
 import { Float, useGLTF } from "@react-three/drei";
+import { cloudifyUrl } from "../lib/cloudify";
 
 const ReactLogo = (props) => {
-  const { nodes, materials } = useGLTF("/models/react.glb");
+  const { nodes, materials } = useGLTF(cloudifyUrl("/models/react.glb"));
   return (
     <Float  speed={3.5} dispose={null}>
       <group  {...props} >
@@ -18,6 +19,6 @@ const ReactLogo = (props) => {
   );
 };
 
-useGLTF.preload("/models/react.glb");
+useGLTF.preload(cloudifyUrl("/models/react.glb"));
 
 export default ReactLogo;

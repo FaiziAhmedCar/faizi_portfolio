@@ -1,4 +1,5 @@
 import React from "react";
+import { cloudifyUrl } from "../lib/cloudify";
 
 const Footer = () => {
   return (
@@ -16,7 +17,7 @@ const Footer = () => {
             className="flex items-center justify-center"
           >
             <img
-              src="/assets/github.svg"
+              src={cloudifyUrl("/assets/github.svg")}
               alt="github"
               className="w-3/5 h-3/5 hover:w-4/5 hover:h-4/5 transition-all"
             />
@@ -29,7 +30,7 @@ const Footer = () => {
             className="flex items-center justify-center"
           >
             <img
-              src="/assets/linkedin.png"
+              src={cloudifyUrl("/assets/linkedin.png")}
               alt="linkedin"
               className="w-3/5 h-3/5 hover:w-4/5 hover:h-4/5 transition-all"
             />

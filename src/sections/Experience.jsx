@@ -7,7 +7,8 @@ import { OrbitControls} from "@react-three/drei";
 import CanvasLoader from "./../components/CanvasLoader";
 import Character from "./../components/Character";
 
-const Experience = () => {
+const Experience = ({ experiences = workExperiences }) => {
+  const experienceList = experiences.length > 0 ? experiences : workExperiences;
   const [, setAnimationName] = useState("idle");
   return (
     <section className="c-space my-20">
@@ -37,10 +38,10 @@ const Experience = () => {
           </div>
           <div className="work-content">
             <div className="sm:py-10 py-5 sm:px-5 px-2.5">
-              {workExperiences.map(
-                ({ id, name, pos, duration, title, icon ,animation}) => (
+              {experienceList.map(
+                ({ _id, id, name, pos, duration, title, icon, animation }) => (
                   <div
-                    key={id}
+                    key={_id || id}
                     className="work-content_container group "
                     onClick={() => setAnimationName((animation ?? "idle").toLowerCase())}
                     onPointerOver={() =>

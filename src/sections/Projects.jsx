@@ -6,11 +6,13 @@ import { Canvas } from "@react-three/fiber";
 import { Center, OrbitControls } from "@react-three/drei";
 import CanvasLoader from "../components/CanvasLoader";
 import DemoComputer from "../components/DemoComputer";
+import { cloudifyUrl } from "../lib/cloudify";
 
-const projectCount = myProjects.length;
-const Projects = () => {
+const Projects = ({ projects = myProjects }) => {
+  const projectList = projects.length > 0 ? projects : myProjects;
+  const projectCount = projectList.length;
   const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
-  const currentProject = myProjects[selectedProjectIndex];
+  const currentProject = projectList[selectedProjectIndex] || projectList[0];
   const handleNavigation = (direction) => {
     setSelectedProjectIndex((prevIndex) => {
       if (direction === "previous") {
@@ -64,7 +66,7 @@ const Projects = () => {
               rel="noreferrer"
             >
               <p>Check Live Site</p>
-              <img src="/assets/arrow-up.png" alt="arrow" className="w-3 h-3" />
+              <img src={cloudifyUrl("/assets/arrow-up.png")} alt="arrow" className="w-3 h-3" />
             </a>
           </div>
           <div className="flex justify-between items-center mt-7">
@@ -73,7 +75,7 @@ const Projects = () => {
               onClick={() => handleNavigation("previous")}
             >
               <img
-                src="/assets/left-arrow.png"
+                src={cloudifyUrl("/assets/left-arrow.png")}
                 alt="left arrow"
                 className="w-4 h-4"
               />
@@ -83,7 +85,7 @@ const Projects = () => {
               onClick={() => handleNavigation("next")}
             >
               <img
-                src="/assets/right-arrow.png"
+                src={cloudifyUrl("/assets/right-arrow.png")}
                 alt="right arrow"
                 className="w-4 h-4"
               />

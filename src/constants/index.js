@@ -1,3 +1,5 @@
+import { cloudifyUrl } from "../lib/cloudify.js";
+
 export const navLinks = [
   {
     id: 1,
@@ -26,7 +28,7 @@ export const clientReviews = [
     id: 1,
     name: "Emily Johnson",
     position: "Marketing Director at GreenLeaf",
-    img: "assets/review1.png",
+    img: cloudifyUrl("assets/review1.png"),
     review:
       "Working with Adrian was a fantastic experience. He transformed our outdated website into a modern, user-friendly platform. His attention to detail and commitment to quality are unmatched. Highly recommend him for any web dev projects.",
   },
@@ -34,7 +36,7 @@ export const clientReviews = [
     id: 2,
     name: "Mark Rogers",
     position: "Founder of TechGear Shop",
-    img: "assets/review2.png",
+    img: cloudifyUrl("assets/review2.png"),
     review:
       "Adrian’s expertise in web development is truly impressive. He delivered a robust and scalable solution for our e-commerce site, and our online sales have significantly increased since the launch. He’s a true professional! Fantastic work.",
   },
@@ -42,7 +44,7 @@ export const clientReviews = [
     id: 3,
     name: "John Dohsas",
     position: "Project Manager at UrbanTech ",
-    img: "assets/review3.png",
+    img: cloudifyUrl("assets/review3.png"),
     review:
       "I can’t say enough good things about Adrian. He was able to take our complex project requirements and turn them into a seamless, functional website. His problem-solving abilities are outstanding.",
   },
@@ -50,7 +52,7 @@ export const clientReviews = [
     id: 4,
     name: "Ether Smith",
     position: "CEO of BrightStar Enterprises",
-    img: "assets/review4.png",
+    img: cloudifyUrl("assets/review4.png"),
     review:
       "Adrian was a pleasure to work with. He understood our requirements perfectly and delivered a website that exceeded our expectations. His skills in both frontend backend dev are top-notch.",
   },
@@ -63,39 +65,39 @@ export const myProjects = [
     subdesc:
       "Leveraging the power of Three.js for stunning 3D visuals and GSAP for fluid transitions, this project brings the iPhone 15 Titanium to life. Fully responsive and deployed via GitHub Pages, it ensures seamless accessibility across all devices.",
     href: "https://faiziahmedcar.github.io/iPhone-15-Clone-site/",
-    texture: "/assets/ProjectSource/iPhone15.mp4",
-    logo: "/assets/ProjectSource/iPhone15.svg",
+    texture: cloudifyUrl("/assets/ProjectSource/iPhone15.mp4"),
+    logo: cloudifyUrl("/assets/ProjectSource/iPhone15.svg"),
     logoStyle: {
       backgroundColor: "#2A1816",
       border: "0.2px solid #36201D",
       boxShadow: "0px 0px 60px 0px #AA3C304D",
     },
-    spotlight: "/assets/spotlight1.png",
+    spotlight: cloudifyUrl("/assets/spotlight1.png"),
     tags: [
       {
         id: 1,
         name: "React.js",
-        path: "/assets/react.svg",
+        path: cloudifyUrl("/assets/react.svg"),
       },
       {
         id: 2,
         name: "TailwindCSS",
-        path: "assets/tailwindcss.png",
+        path: cloudifyUrl("assets/tailwindcss.png"),
       },
       {
         id: 3,
         name: "JavaScript",
-        path: "/assets/javascript.svg",
+        path: cloudifyUrl("/assets/javascript.svg"),
       },
       {
         id: 4,
         name: "Three.js",
-        path: "/assets/threejs.svg",
+        path: cloudifyUrl("/assets/threejs.svg"),
       },
       {
         id: 5,
         name: "GSAP",
-        path: "/assets/gsap.svg",
+        path: cloudifyUrl("/assets/gsap.svg"),
       },
     ],
   },
@@ -105,29 +107,29 @@ export const myProjects = [
     subdesc:
       "With smooth animations and a responsive layout, this SpaceX-themed site highlights the power of core web technologies. Crafted without frameworks, it demonstrates the elegance of pure HTML, CSS, and JavaScript in action.",
     href: "https://faiziahmedcar.github.io/project_4_Spacex/",
-    texture: "/assets/ProjectSource/SpaceX.mp4",
-    logo: "/assets/ProjectSource/SpaceX_logo.svg",
+    texture: cloudifyUrl("/assets/ProjectSource/SpaceX.mp4"),
+    logo: cloudifyUrl("/assets/ProjectSource/SpaceX_logo.svg"),
     logoStyle: {
       backgroundColor: "#13202F",
       border: "0.2px solid #17293E",
       boxShadow: "0px 0px 60px 0px #2F6DB54D",
     },
-    spotlight: "/assets/spotlight2.png",
+    spotlight: cloudifyUrl("/assets/spotlight2.png"),
     tags: [
       {
         id: 1,
         name: "HTML",
-        path: "/assets/html.svg",
+        path: cloudifyUrl("/assets/html.svg"),
       },
       {
         id: 2,
         name: "TailwindCSS",
-        path: "assets/tailwindcss.png",
+        path: cloudifyUrl("assets/tailwindcss.png"),
       },
       {
         id: 3,
         name: "JavaScript",
-        path: "/assets/javascript.svg",
+        path: cloudifyUrl("/assets/javascript.svg"),
       }, 
     ],
   },
@@ -186,7 +188,7 @@ export const workExperiences = [
     duration: "2024 - 2025",
     title:
       "After transitioning to the IT department at Sara Sae India Pvt Ltd, I took on the role of an ERP Data Analyst. I collaborate with a team to manage and oversee data within Epicor, a new enterprise software. My work involves ensuring data accuracy, streamlining processes, and contributing to its development before full-scale implementation.This experience has deepened my understanding of ERP systems and their impact on business operations.",
-    icon: "/assets/Sara.png",
+    icon: cloudifyUrl("/assets/Sara.png"),
     animation: "walk",
   },
 
@@ -197,7 +199,7 @@ export const workExperiences = [
     duration: "2024 - 2024",
     title:
       "As a Temporary Purchase Executive at Sara Sae India Pvt Ltd, I managed cost approvals, purchase orders, and material receipts in ERP. I coordinated with vendors, ensured accurate documentation, and generated reports. This role helped me gain core knowledge of industry workflows, procurement processes, and the operations of a well-organized company.",
-    icon: "/assets/Sara.png",
+    icon: cloudifyUrl("/assets/Sara.png"),
   },
   {
     id: 3,
@@ -206,7 +208,7 @@ export const workExperiences = [
     duration: "2022 - 2023",
     title:
       "At MD Innovators Pvt Ltd, I taught STEM concepts through practical projects, including IoT, self-driving cars, Bluetooth-controlled cars, and robotic arms using Arduino and NodeMCU with C/C++. My role involved both teaching and continuous learning in robotics and machine learning, making technology accessible through hands-on experience.",
-    icon: "/assets/MD.png",
+    icon: cloudifyUrl("/assets/MD.png"),
     animation: "robot",
   },
   {
@@ -216,7 +218,7 @@ export const workExperiences = [
     duration: "2020 - 2021",
     title:
       "During the lockdown, I worked as a Dog Trainer at Happy Puppy, where I gained my first job experience. Training dogs taught me patience, communication, and problem-solving—skills that now help me in web development. It was a rewarding journey that shaped my ability to learn, adapt, and teach effectively.",
-    icon: "/assets/notion.svg",
+    icon: cloudifyUrl("/assets/notion.svg"),
     animation: "run",
   },
 ];

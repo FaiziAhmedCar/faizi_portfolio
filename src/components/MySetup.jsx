@@ -1,9 +1,10 @@
 import React from "react";
 import { Decal, useGLTF, useTexture } from "@react-three/drei";
+import { cloudifyUrl } from "../lib/cloudify";
 
 const MySetup = (props) => {
-  const { nodes, materials } = useGLTF("./models/gaming_setup1.glb");
-  const screenTexture = useTexture("textures/desk/screen.png");
+  const { nodes, materials } = useGLTF(cloudifyUrl("./models/gaming_setup1.glb"));
+  const screenTexture = useTexture(cloudifyUrl("textures/desk/screen.png"));
   return (
     <group {...props} dispose={null}>
       <group scale={0.01}>
@@ -45,6 +46,6 @@ const MySetup = (props) => {
     </group>
   );
 };
-useGLTF.preload("./models/gaming_setup1.glb");
+useGLTF.preload(cloudifyUrl("./models/gaming_setup1.glb"));
 
 export default MySetup;

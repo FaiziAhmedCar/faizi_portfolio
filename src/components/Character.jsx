@@ -2,14 +2,15 @@ import React, { useEffect } from "react";
 import {  useGraph } from "@react-three/fiber";
 import { useAnimations, useFBX, useGLTF } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
+import { cloudifyUrl } from "../lib/cloudify";
 
 const Character = ({ animationName = "idle", ...props }) => {
   const group = React.useRef();
-  const { scene } = useGLTF("/models/animations/character.glb");
+  const { scene } = useGLTF(cloudifyUrl("/models/animations/character.glb"));
   const clone = React.useMemo(() => SkeletonUtils.clone(scene), [scene]);
   const { nodes, materials } = useGraph(clone);
 
-  const { animations: idleAnimations } = useFBX("/models/animations/idle.fbx");
+  const { animations: idleAnimations } = useFBX(cloudifyUrl("/models/animations/idle.fbx"));
   // const { animations: startWalkAnimations } = useFBX(
   //   "/models/animations/Start_Walking.fbx"
   // );
@@ -130,5 +131,5 @@ const Character = ({ animationName = "idle", ...props }) => {
   );
 };
 
-useGLTF.preload("/models/animations/character.glb");
+useGLTF.preload(cloudifyUrl("/models/animations/character.glb"));
 export default Character;

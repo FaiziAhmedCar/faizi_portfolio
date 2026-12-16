@@ -3,6 +3,7 @@
 import emailjs from "@emailjs/browser";
 
 import React, { useRef, useState } from "react";
+import { cloudifyUrl } from "../lib/cloudify";
 
 const Contact = () => {
   const formRef = useRef();
@@ -20,20 +21,39 @@ const Contact = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      await emailjs.send("service_mxr1s93", "template_iqotb7h", {
-        from_name: form.name,
-        to_name: "Faizi Ahmed",
-        from_email: form.email,
-        to_email: "faiziahmedcar@gmail.com",
-        message: form.message,
-      },"bOXz5o8Xjxyd5Whj8");
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) {
+        throw new Error("Failed to save message");
+      }
+
+      try {
+        await emailjs.send(
+          "service_mxr1s93",
+          "template_iqotb7h",
+          {
+            from_name: form.name,
+            to_name: "Faizi Ahmed",
+            from_email: form.email,
+            to_email: "faiziahmedcar@gmail.com",
+            message: form.message,
+          },
+          "bOXz5o8Xjxyd5Whj8"
+        );
+      } catch (emailErr) {
+        console.warn("EmailJS notification skipped:", emailErr);
+      }
+
       setLoading(false);
       alert("Thank you. I will get back to you as soon as possible.");
       setForm({
         name: "",
         email: "",
         message: "",
-      })
+      });
     } catch (error) {
       setLoading(false);
       console.log(error);
@@ -99,7 +119,7 @@ const Contact = () => {
             <button className="field-btn" type="submit" disabled={loading}>
               {loading ? "Sending..." : "Send Message"}
               <img
-                src="./assets/arrow-up.png"
+                src={cloudifyUrl("./assets/arrow-up.png")}
                 alt="arrow-up"
                 className="field-btn_arrow"
               />

@@ -1,17 +1,18 @@
 import "./globals.css";
+import { cloudifyUrl } from "../lib/cloudify";
 
 export const metadata = {
   title: "Faizi Ahmed Portfolio",
   description: "Full-Stack Web Developer Portfolio",
   icons: {
-    icon: "/assets/FAIZI_LOGO.webp",
+    icon: cloudifyUrl("/assets/FAIZI_LOGO.webp"),
   },
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
