@@ -1,6 +1,6 @@
 'use client';
 
-import React, { Suspense, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { myProjects } from "../constants";
 import { Canvas } from "@react-three/fiber";
 import { Center, OrbitControls } from "@react-three/drei";
@@ -11,6 +11,10 @@ import { cloudifyUrl } from "../lib/cloudify";
 const Projects = ({ projects = myProjects }) => {
   const projectList = projects.length > 0 ? projects : myProjects;
   const projectCount = projectList.length;
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
   const currentProject = projectList[selectedProjectIndex] || projectList[0];
   const handleNavigation = (direction) => {
@@ -93,6 +97,7 @@ const Projects = ({ projects = myProjects }) => {
           </div>
         </div>
         <div className="border border-black-300 bg-black-300 rounded-lg h-96 md:h-full ">
+          {mounted && (
           <Canvas>
             <ambientLight intensity={Math.PI/2} />
             <directionalLight position={[10, 10, 5]} />
@@ -112,6 +117,7 @@ const Projects = ({ projects = myProjects }) => {
             enableZoom={false}
             />
           </Canvas>
+          )}
         </div>
       </div>
     </section>

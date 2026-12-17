@@ -19,6 +19,8 @@ const ReactLogo = (props) => {
   );
 };
 
-useGLTF.preload(cloudifyUrl("/models/react.glb"));
+if (typeof window !== "undefined") {
+  useGLTF.preload(cloudifyUrl("/models/react.glb"));
+}
 
 export default ReactLogo;

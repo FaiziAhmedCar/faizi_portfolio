@@ -39,8 +39,8 @@ export const CLOUDIFY_ASSETS = {
   "/assets/Sara.png": "v1/Sara_8da068a6",
   "/assets/MD.png": "v1/MD_076e4a3c",
   "/assets/notion.svg": "v1/notion_88d4a892",
-  "/assets/grid1.png": "v1/grid1_cc8a1325",
-  "/assets/grid2.png": "v1/grid2_739c665c",
+  "/assets/grid1.png": "v1/grid1-faizi-avatar_1ebaef71",
+  "/assets/grid2.png": "v1/grid2-updated_43618a65",
   "/assets/grid3.png": "v1/grid3_e5b2125f",
   "/assets/grid4.png": "v1/grid4_758ba426",
   "/assets/tick.svg": "v1/tick_ba4388bd",
@@ -89,6 +89,26 @@ export const CLOUDIFY_ASSETS = {
   "/assets/twitter.svg": "v1/twitter_c4c498b4",
   "/assets/typescript.png": "v1/typescript_b98178e4",
   "/vite.svg": "v1/vite_1b59b7c7",
+
+  // Live Site Logos & Scrolling Videos
+  "/live/cloudify-logo": "v1/cloudify-logo_0b8e0fba",
+  "/live/cloudify-scroll": "v1/cloudify-scroll_a0a55d3f",
+  "/live/ml7production-logo": "v1/ml7production-logo_d6bffca4",
+  "/live/ml7production-scroll": "v1/ml7production-scroll_b6a3c885",
+  "/live/ramaoverseas-logo": "v1/ramaoverseas-logo_3fee9015",
+  "/live/ramaoverseas-scroll": "v1/ramaoverseas-scroll_d161bbd7",
+  "/live/rashmikamixandmatch-logo": "v1/rashmikamixandmatch-logo_0156e130",
+  "/live/rashmikamixandmatch-scroll": "v1/rashmikamixandmatch-scroll_53a61d1e",
+  "/live/rockgain-logo": "v1/rockgain-logo_6b2619cb",
+  "/live/rockgain-scroll": "v1/rockgain-scroll_cde6a117",
+  "/live/arorayarntraders-logo": "v1/arorayarntraders-logo_9893556e",
+  "/live/arorayarntraders-scroll": "v1/arorayarntraders-scroll_30af6dc2",
+  "/live/digitalvibesolutions-logo": "v1/digitalvibesolutions-logo_f943bcfb",
+  "/live/digitalvibesolutions-scroll": "v1/digitalvibesolutions-scroll_22bf5729",
+  "/live/luxuryaddress-logo": "v1/luxuryaddress-logo_2724120e",
+  "/live/luxuryaddress-scroll": "v1/luxuryaddress-scroll_b205bdaf",
+  "/live/prerentedproperty-logo": "v1/prerentedproperty-logo_31211a4a",
+  "/live/prerentedproperty-scroll": "v1/prerentedproperty-scroll_8142f8e4",
 };
 
 /**

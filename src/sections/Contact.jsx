@@ -1,7 +1,5 @@
 'use client';
 
-import emailjs from "@emailjs/browser";
-
 import React, { useRef, useState } from "react";
 import { cloudifyUrl } from "../lib/cloudify";
 
@@ -28,23 +26,6 @@ const Contact = () => {
       });
       if (!res.ok) {
         throw new Error("Failed to save message");
-      }
-
-      try {
-        await emailjs.send(
-          "service_mxr1s93",
-          "template_iqotb7h",
-          {
-            from_name: form.name,
-            to_name: "Faizi Ahmed",
-            from_email: form.email,
-            to_email: "faiziahmedcar@gmail.com",
-            message: form.message,
-          },
-          "bOXz5o8Xjxyd5Whj8"
-        );
-      } catch (emailErr) {
-        console.warn("EmailJS notification skipped:", emailErr);
       }
 
       setLoading(false);

@@ -3,7 +3,7 @@
 import { Canvas } from "@react-three/fiber";
 import MySetup from "./../components/MySetup";
 import CanvasLoader from "./../components/CanvasLoader";
-import { Suspense } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { PerspectiveCamera } from "@react-three/drei";
 import { useMediaQuery } from "react-responsive";
 import { calculateSizes } from "../constants";
@@ -15,6 +15,10 @@ import HeroCamera from "../components/HeroCamera";
 import Button from "../components/Button";
 
 const Hero = () => {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   const isSmall = useMediaQuery({ maxWidth: 440 });
   const isMobile = useMediaQuery({
     minWidth: 441,
@@ -37,6 +41,7 @@ const Hero = () => {
         </p>
       </div>
       <div className="w-full  h-full absolute  inset-0">
+        {mounted && (
         <Canvas className="w-full h-full ">
           <Suspense fallback={<CanvasLoader />}>
             <PerspectiveCamera makeDefault position={[0, 0, 30]} />
@@ -62,6 +67,7 @@ const Hero = () => {
             <directionalLight position={[5, 5, 1]} intensity={5} />
           </Suspense>
         </Canvas>
+        )}
       </div>
       <div className="absolute  bottom-6 left-0 right-0 w-full z-10 c-space">
         <a href="#about"  className="w-fit">

@@ -46,6 +46,8 @@ const MySetup = (props) => {
     </group>
   );
 };
-useGLTF.preload(cloudifyUrl("./models/gaming_setup1.glb"));
+if (typeof window !== "undefined") {
+  useGLTF.preload(cloudifyUrl("./models/gaming_setup1.glb"));
+}
 
 export default MySetup;

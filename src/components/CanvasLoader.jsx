@@ -1,8 +1,24 @@
-import { Html, useProgress } from "@react-three/drei";
-import React from "react";
+import { Html } from "@react-three/drei";
+import React, { useEffect, useState } from "react";
+import * as THREE from "three";
 
 const CanvasLoader = () => {
-  const { progress } = useProgress();
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const manager = THREE.DefaultLoadingManager;
+    const prevOnProgress = manager.onProgress;
+
+    manager.onProgress = (url, loaded, total) => {
+      if (prevOnProgress) prevOnProgress(url, loaded, total);
+      const pct = total > 0 ? (loaded / total) * 100 : 0;
+      queueMicrotask(() => setProgress(pct));
+    };
+
+    return () => {
+      manager.onProgress = prevOnProgress;
+    };
+  }, []);
   return (
     <Html
       as="div"

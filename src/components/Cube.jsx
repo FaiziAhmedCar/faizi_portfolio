@@ -52,6 +52,8 @@ const Cube = ({ ...props }) => {
   );
 };
 
-useGLTF.preload(cloudifyUrl("models/cube.glb"));
+if (typeof window !== "undefined") {
+  useGLTF.preload(cloudifyUrl("models/cube.glb"));
+}
 
 export default Cube;

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import { getDb } from "../../../lib/mongodb";
 import { getAdminSession } from "../../../lib/auth";
+import { sendContactEmail } from "../../../lib/mailer";
 
 export async function POST(request) {
   try {
@@ -21,6 +22,12 @@ export async function POST(request) {
       createdAt: new Date(),
     };
     const result = await db.collection("contacts").insertOne(doc);
+
+    await sendContactEmail({
+      name: doc.name,
+      email: doc.email,
+      message: doc.message,
+    });
 
     return NextResponse.json(
       { ok: true, id: String(result.insertedId) },

@@ -28,8 +28,8 @@ const About = () => {
               className="w-full sm:h-[276px] h-fit object-contain"
             />
             <div>
-              <p className="grid-headtext">Hi, I'm Faizi!</p>
-              <p className="grid-subtext">I’m a Full-Stack Web Developer passionate about building dynamic and user-friendly web applications.</p>
+              <p className="grid-headtext">Hi, I'm Faizi Ahmed!</p>
+              <p className="grid-subtext">Full Stack Developer &amp; Software Developer with 1+ year of professional experience, currently working at Digital Vibe Solutions as a Full Stack Developer, Software Developer, and Team Lead (B.Tech CSE, GRD TMT Dehradun, 2021–2025).</p>
             </div>
           </div>
         </div>
@@ -43,7 +43,7 @@ const About = () => {
             <div>
               <p className="grid-headtext">Tech Stack :</p>
               <p className="grid-subtext">
-              I specialize in modern web development with React.js, Next.js, and Tailwind CSS for the front-end, combined with Node.js, Express.js, and MongoDB for scalable back-end solutions. My workflow is enhanced by tools like GitHub and Arcjet.{" "}
+              I specialize in the MERN Stack and Next.js (React.js, Node.js, Express.js, MongoDB, REST APIs, JavaScript, HTML5, CSS3, Tailwind CSS), authentication systems, payment gateway &amp; third-party API integrations, Git/GitHub, and Linux VPS/Server Deployment.
               </p>
             </div>
           </div>

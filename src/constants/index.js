@@ -60,6 +60,188 @@ export const clientReviews = [
 
 export const myProjects = [
   {
+    title: "Self-Hosted Cloudify VPS Instance",
+    desc: "A self-hosted media management platform built as a Cloudinary alternative for uploading, transforming, and serving images, videos, and 3D assets.",
+    subdesc:
+      "Built using the MERN stack, Next.js, Node.js, and MongoDB on VPS infrastructure with full control over media storage, API keys, and CDN delivery.",
+    href: "https://hp9kznowoq9d56d62na5hqje.72.62.197.236.sslip.io",
+    texture: cloudifyUrl("/live/cloudify-scroll"),
+    logo: cloudifyUrl("/live/cloudify-logo"),
+    logoStyle: {
+      backgroundColor: "#2A1816",
+      border: "0.2px solid #36201D",
+      boxShadow: "0px 0px 60px 0px #AA3C304D",
+    },
+    spotlight: cloudifyUrl("/assets/spotlight1.png"),
+    tags: [
+      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
+      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
+      { id: 3, name: "TailwindCSS", path: cloudifyUrl("assets/tailwindcss.png") },
+    ],
+  },
+  {
+    title: "ML7 Production",
+    desc: "Modern production and business website for ML7 Production focused on responsive design, clean content presentation, and business requirements.",
+    subdesc:
+      "Engineered with Next.js, React.js, JavaScript, HTML5, and CSS3 for fast page loads and seamless cross-device responsiveness.",
+    href: "https://ml7production.in",
+    texture: cloudifyUrl("/live/ml7production-scroll"),
+    logo: cloudifyUrl("/live/ml7production-logo"),
+    logoStyle: {
+      backgroundColor: "#13202F",
+      border: "0.2px solid #17293E",
+      boxShadow: "0px 0px 60px 0px #2F6DB54D",
+    },
+    spotlight: cloudifyUrl("/assets/spotlight2.png"),
+    tags: [
+      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
+      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
+      { id: 3, name: "HTML", path: cloudifyUrl("/assets/html.svg") },
+    ],
+  },
+  {
+    title: "Rama Overseas",
+    desc: "Professional business website for Rama Overseas featuring responsive frontend implementation and modern web architecture.",
+    subdesc:
+      "Built with Next.js, React.js, JavaScript, HTML5, and CSS3 to deliver a reliable, business-ready online presence.",
+    href: "https://ramaoverseas.in",
+    texture: cloudifyUrl("/live/ramaoverseas-scroll"),
+    logo: cloudifyUrl("/live/ramaoverseas-logo"),
+    logoStyle: {
+      backgroundColor: "#60f5a1",
+      background:
+        "linear-gradient(0deg, #60F5A150, #60F5A150), linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(208, 213, 221, 0.8) 100%)",
+      border: "0.2px solid rgba(208, 213, 221, 1)",
+      boxShadow: "0px 0px 60px 0px rgba(35, 131, 96, 0.3)",
+    },
+    spotlight: cloudifyUrl("/assets/spotlight3.png"),
+    tags: [
+      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
+      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
+      { id: 3, name: "HTML", path: cloudifyUrl("/assets/html.svg") },
+    ],
+  },
+  {
+    title: "Rashmika Mix and Match",
+    desc: "Single-vendor e-commerce platform for managing and showcasing products and facilitating smooth online purchasing.",
+    subdesc:
+      "Includes product listing and management, cart and checkout flows, responsive customer-facing UI, and full MERN + Next.js backend database integration.",
+    href: "https://rashmikamixandmatch.com",
+    texture: cloudifyUrl("/live/rashmikamixandmatch-scroll"),
+    logo: cloudifyUrl("/live/rashmikamixandmatch-logo"),
+    logoStyle: {
+      backgroundColor: "#0E1F38",
+      border: "0.2px solid #0E2D58",
+      boxShadow: "0px 0px 60px 0px #2F67B64D",
+    },
+    spotlight: cloudifyUrl("/assets/spotlight4.png"),
+    tags: [
+      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
+      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
+      { id: 3, name: "TailwindCSS", path: cloudifyUrl("assets/tailwindcss.png") },
+    ],
+  },
+  {
+    title: "RockGain Advisory & Distribution Pvt. Ltd.",
+    desc: "Corporate business website for RockGain Advisory & Distribution Pvt. Ltd., implementing a professional financial & advisory web presence.",
+    subdesc:
+      "Built with Next.js, React.js, JavaScript, HTML5, and CSS3 with clean information architecture and responsive layouts.",
+    href: "https://rockgain.in",
+    texture: cloudifyUrl("/live/rockgain-scroll"),
+    logo: cloudifyUrl("/live/rockgain-logo"),
+    logoStyle: {
+      backgroundColor: "#1C1A43",
+      border: "0.2px solid #252262",
+      boxShadow: "0px 0px 60px 0px #635BFF4D",
+    },
+    spotlight: cloudifyUrl("/assets/spotlight5.png"),
+    tags: [
+      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
+      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
+      { id: 3, name: "HTML", path: cloudifyUrl("/assets/html.svg") },
+    ],
+  },
+  {
+    title: "Arora Yarn Traders",
+    desc: "Single-vendor e-commerce website focused on bath mat products, featuring a full product catalog, detail pages, and online ordering.",
+    subdesc:
+      "Built with the MERN stack, Next.js, Node.js, Express.js, and MongoDB for responsive browsing and backend-driven catalog management.",
+    href: "https://arorayarntraders.in",
+    texture: cloudifyUrl("/live/arorayarntraders-scroll"),
+    logo: cloudifyUrl("/live/arorayarntraders-logo"),
+    logoStyle: {
+      backgroundColor: "#2A1816",
+      border: "0.2px solid #36201D",
+      boxShadow: "0px 0px 60px 0px #AA3C304D",
+    },
+    spotlight: cloudifyUrl("/assets/spotlight1.png"),
+    tags: [
+      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
+      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
+      { id: 3, name: "TailwindCSS", path: cloudifyUrl("assets/tailwindcss.png") },
+    ],
+  },
+  {
+    title: "Digital Vibe Solutions",
+    desc: "Official company website for Digital Vibe Solutions with modern UI implementation, business content management, and backend integration.",
+    subdesc:
+      "Developed and maintained using Next.js, React.js, JavaScript, HTML5, and CSS3 with responsive layouts across all devices.",
+    href: "http://digitalvibesolutions.com",
+    texture: cloudifyUrl("/live/digitalvibesolutions-scroll"),
+    logo: cloudifyUrl("/live/digitalvibesolutions-logo"),
+    logoStyle: {
+      backgroundColor: "#13202F",
+      border: "0.2px solid #17293E",
+      boxShadow: "0px 0px 60px 0px #2F6DB54D",
+    },
+    spotlight: cloudifyUrl("/assets/spotlight2.png"),
+    tags: [
+      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
+      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
+      { id: 3, name: "HTML", path: cloudifyUrl("/assets/html.svg") },
+    ],
+  },
+  {
+    title: "Luxury Address",
+    desc: "Single-vendor real estate platform for showcasing and managing luxury property listings, details, and inquiries.",
+    subdesc:
+      "Built with the MERN stack, Next.js, Node.js, Express.js, and MongoDB for database-driven property listings and responsive real estate browsing.",
+    href: "https://luxuryaddress.in",
+    texture: cloudifyUrl("/live/luxuryaddress-scroll"),
+    logo: cloudifyUrl("/live/luxuryaddress-logo"),
+    logoStyle: {
+      backgroundColor: "#0E1F38",
+      border: "0.2px solid #0E2D58",
+      boxShadow: "0px 0px 60px 0px #2F67B64D",
+    },
+    spotlight: cloudifyUrl("/assets/spotlight3.png"),
+    tags: [
+      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
+      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
+      { id: 3, name: "TailwindCSS", path: cloudifyUrl("assets/tailwindcss.png") },
+    ],
+  },
+  {
+    title: "Pre-Rented Property",
+    desc: "Real estate platform focused on pre-rented investment properties with search, browsing, property details, and backend integration.",
+    subdesc:
+      "Built with the MERN stack, Next.js, Node.js, Express.js, and MongoDB to deliver fast, database-backed property discovery.",
+    href: "https://prerentedproperty.in",
+    texture: cloudifyUrl("/live/prerentedproperty-scroll"),
+    logo: cloudifyUrl("/live/prerentedproperty-logo"),
+    logoStyle: {
+      backgroundColor: "#1C1A43",
+      border: "0.2px solid #252262",
+      boxShadow: "0px 0px 60px 0px #635BFF4D",
+    },
+    spotlight: cloudifyUrl("/assets/spotlight4.png"),
+    tags: [
+      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
+      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
+      { id: 3, name: "TailwindCSS", path: cloudifyUrl("assets/tailwindcss.png") },
+    ],
+  },
+  {
     title: "iPhone-15-Clone-site",
     desc: "Experience the elegance of the iPhone 15 Titanium through this immersive and responsive website. Built with React.js and styled using Tailwind CSS, the site delivers a sleek, modern interface enriched with dynamic animations.",
     subdesc:
@@ -183,6 +365,26 @@ export const calculateSizes = (isSmall, isMobile, isTablet) => {
 export const workExperiences = [
   {
     id: 1,
+    name: "Digital Vibe Solutions",
+    pos: "Full Stack Developer | Software Developer | Team Lead",
+    duration: "01-09-2025 - Present",
+    title:
+      "Developing and maintaining full-stack web applications across e-commerce, real estate, financial services, education, and business domains using the MERN stack, Next.js, REST APIs, and MongoDB. Handling end-to-end delivery from client requirements and UI/backend implementation to VPS/server deployment, production debugging, and guiding team members as a Team Lead.",
+    icon: cloudifyUrl("/assets/FAIZI_LOGO.webp"),
+    animation: "walk",
+  },
+  {
+    id: 2,
+    name: "Visvik PYT LTD",
+    pos: "Full Stack Developer",
+    duration: "01-03-2025 - 01-08-2025",
+    title:
+      "Developed full-stack web applications using the MERN stack (React.js, Node.js, Express.js, MongoDB), JavaScript, and REST APIs. Built responsive interfaces integrated with backend services, debugged application issues, and contributed to feature development and maintenance using Git.",
+    icon: cloudifyUrl("/assets/react.svg"),
+    animation: "robot",
+  },
+  {
+    id: 3,
     name: "Sara Sae India Pvt Ltd",
     pos: "ERP Data Analyst",
     duration: "2024 - 2025",

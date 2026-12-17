@@ -1001,6 +1001,8 @@ const DemoComputer = (props) => {
   );
 };
 
-useGLTF.preload(cloudifyUrl("./models/computer.glb"));
+if (typeof window !== "undefined") {
+  useGLTF.preload(cloudifyUrl("./models/computer.glb"));
+}
 
 export default DemoComputer;
