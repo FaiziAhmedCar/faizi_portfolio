@@ -47,7 +47,6 @@ export const CLOUDIFY_ASSETS = {
   "/assets/MD.png": "v1/MD_076e4a3c",
   "/assets/notion.svg": "v1/notion_88d4a892",
   "/assets/grid1.png": "v1/grid1-faizi-avatar_1ebaef71",
-  "/assets/grid2.png": "v1/grid2-updated_43618a65",
   "/assets/grid3.png": "v1/grid3_e5b2125f",
   "/assets/grid4.png": "v1/grid4_758ba426",
   "/assets/tick.svg": "v1/tick_ba4388bd",

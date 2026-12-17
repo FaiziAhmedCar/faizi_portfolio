@@ -242,6 +242,26 @@ export const myProjects = [
     ],
   },
   {
+    title: "Pre-Leased Property",
+    desc: "Commercial real estate investment platform for discovering verified pre-leased properties across Delhi NCR with rental yield, tenant credibility, and lease term comparison.",
+    subdesc:
+      "Built with Next.js, React.js, Tailwind CSS, Node.js, and MongoDB featuring city-wise property discovery, yield & ROI breakdowns, brand tenant showcases, and inquiry workflows.",
+    href: "https://www.preleasedproperty.co.in/",
+    texture: "/textures/project/preleasedproperty.webm",
+    logo: "/assets/preleasedproperty-logo.png",
+    logoStyle: {
+      backgroundColor: "#141210",
+      border: "0.2px solid #C79F5B",
+      boxShadow: "0px 0px 60px 0px #C79F5B4D",
+    },
+    spotlight: cloudifyUrl("/assets/spotlight3.png"),
+    tags: [
+      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
+      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
+      { id: 3, name: "TailwindCSS", path: cloudifyUrl("assets/tailwindcss.png") },
+    ],
+  },
+  {
     title: "iPhone-15-Clone-site",
     desc: "Experience the elegance of the iPhone 15 Titanium through this immersive and responsive website. Built with React.js and styled using Tailwind CSS, the site delivers a sleek, modern interface enriched with dynamic animations.",
     subdesc:
