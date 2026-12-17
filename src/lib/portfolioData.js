@@ -1,14 +1,17 @@
 import { getDb } from "./mongodb";
 import { ensureSeeded } from "./seed";
+import { normalizeCloudifyDoc } from "./cloudify";
 import { myProjects, clientReviews, workExperiences } from "../constants";
 
 function serialize(docs) {
-  return docs.map((doc) => ({
-    ...doc,
-    _id: doc._id ? String(doc._id) : undefined,
-    createdAt: doc.createdAt ? new Date(doc.createdAt).toISOString() : undefined,
-    updatedAt: doc.updatedAt ? new Date(doc.updatedAt).toISOString() : undefined,
-  }));
+  return docs.map((doc) =>
+    normalizeCloudifyDoc({
+      ...doc,
+      _id: doc._id ? String(doc._id) : undefined,
+      createdAt: doc.createdAt ? new Date(doc.createdAt).toISOString() : undefined,
+      updatedAt: doc.updatedAt ? new Date(doc.updatedAt).toISOString() : undefined,
+    })
+  );
 }
 
 /**

@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import { getDb } from "./mongodb";
 import { getAdminSession } from "./auth";
 import { ensureSeeded } from "./seed";
+import { normalizeCloudifyDoc } from "./cloudify";
 
 /**
  * Shared admin CRUD handler for portfolio MongoDB collections.
@@ -22,7 +23,9 @@ export async function handleAdminCollection(request, collectionName) {
     if (method === "GET") {
       const items = await col.find({}).sort({ order: 1, createdAt: 1 }).toArray();
       return NextResponse.json({
-        items: items.map((doc) => ({ ...doc, _id: String(doc._id) })),
+        items: items.map((doc) =>
+          normalizeCloudifyDoc({ ...doc, _id: String(doc._id) })
+        ),
       });
     }
 
@@ -38,7 +41,7 @@ export async function handleAdminCollection(request, collectionName) {
       };
       const result = await col.insertOne(doc);
       return NextResponse.json(
-        { item: { ...doc, _id: String(result.insertedId) } },
+        { item: normalizeCloudifyDoc({ ...doc, _id: String(result.insertedId) }) },
         { status: 201 }
       );
     }
@@ -55,7 +58,9 @@ export async function handleAdminCollection(request, collectionName) {
       );
       const updated = await col.findOne({ _id: new ObjectId(_id) });
       return NextResponse.json({
-        item: updated ? { ...updated, _id: String(updated._id) } : null,
+        item: updated
+          ? normalizeCloudifyDoc({ ...updated, _id: String(updated._id) })
+          : null,
       });
     }
 

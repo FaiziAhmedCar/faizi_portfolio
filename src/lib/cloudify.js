@@ -3,6 +3,13 @@ const CLOUDIFY_BASE_URL = (
   "http://hp9kznowoq9d56d62na5hqje.72.62.197.236.sslip.io"
 ).replace(/\/+$/, "");
 
+// Route HTTP or sslip.io Cloudify URLs through the same-origin /cdn rewrite
+// so HTTPS deployments never fail with Mixed Content or ERR_CERT_AUTHORITY_INVALID.
+const SHOULD_PROXY_CDN =
+  !CLOUDIFY_BASE_URL ||
+  CLOUDIFY_BASE_URL.startsWith("http://") ||
+  /^https?:\/\/[^/]*\.sslip\.io/i.test(CLOUDIFY_BASE_URL);
+
 export const CLOUDIFY_ASSETS = {
   // 3D Models & Animations
   "/models/react.glb": "v1/react_59141795",
@@ -121,5 +128,44 @@ export function cloudifyUrl(assetPath) {
   if (!publicId) {
     return assetPath;
   }
-  return `${CLOUDIFY_BASE_URL}/cdn/raw/${publicId}`;
+  return SHOULD_PROXY_CDN
+    ? `/cdn/raw/${publicId}`
+    : `${CLOUDIFY_BASE_URL}/cdn/raw/${publicId}`;
+}
+
+/**
+ * Normalize a stored Cloudify URL (e.g. from MongoDB) so insecure HTTP or
+ * sslip.io URLs are routed through the same-origin /cdn proxy.
+ */
+export function normalizeCloudifyUrl(value) {
+  if (typeof value !== "string" || !value) return value;
+  const sslipMatch = value.match(/^https?:\/\/[^/]*\.sslip\.io(\/cdn\/.+)$/i);
+  if (sslipMatch) {
+    return sslipMatch[1];
+  }
+  if (CLOUDIFY_BASE_URL && value.startsWith(`${CLOUDIFY_BASE_URL}/cdn/`)) {
+    const path = value.slice(CLOUDIFY_BASE_URL.length);
+    return SHOULD_PROXY_CDN ? path : value;
+  }
+  return value;
+}
+
+/**
+ * Recursively normalize Cloudify URLs in serialized portfolio documents.
+ */
+export function normalizeCloudifyDoc(doc) {
+  if (Array.isArray(doc)) {
+    return doc.map(normalizeCloudifyDoc);
+  }
+  if (doc && typeof doc === "object" && !(doc instanceof Date)) {
+    const out = {};
+    for (const [k, v] of Object.entries(doc)) {
+      out[k] = normalizeCloudifyDoc(v);
+    }
+    return out;
+  }
+  if (typeof doc === "string") {
+    return normalizeCloudifyUrl(doc);
+  }
+  return doc;
 }

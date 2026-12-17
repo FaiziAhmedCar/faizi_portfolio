@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "../../../../lib/auth";
+import { normalizeCloudifyUrl } from "../../../../lib/cloudify";
 
 export async function POST(request) {
   const session = await getAdminSession();
@@ -7,11 +8,15 @@ export async function POST(request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const cloudifyUrl = (
+  const rawCloudifyUrl = (
     process.env.URL ||
     process.env.NEXT_PUBLIC_CLOUDIFY_URL ||
     ""
   ).replace(/\/+$/, "");
+  const cloudifyUrl = rawCloudifyUrl.replace(
+    /^https:\/\/([^/]*\.sslip\.io)/i,
+    "http://$1"
+  );
   const apiKey = process.env.API;
 
   if (!cloudifyUrl || !apiKey) {
@@ -47,10 +52,11 @@ export async function POST(request) {
     }
 
     const data = await res.json();
+    const normalizedUrl = normalizeCloudifyUrl(data.asset?.url);
     return NextResponse.json({
-      url: data.asset?.url,
+      url: normalizedUrl,
       publicId: data.asset?.publicId,
-      asset: data.asset,
+      asset: data.asset ? { ...data.asset, url: normalizedUrl } : data.asset,
     });
   } catch (err) {
     console.error("Admin upload error:", err);

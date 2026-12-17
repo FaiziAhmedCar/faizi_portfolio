@@ -1,15 +1,18 @@
 import { NextResponse } from "next/server";
 import { getDb } from "../../../lib/mongodb";
 import { ensureSeeded } from "../../../lib/seed";
+import { normalizeCloudifyDoc } from "../../../lib/cloudify";
 import { myProjects, clientReviews, workExperiences } from "../../../constants";
 
 export const dynamic = "force-dynamic";
 
 function serializeDocs(docs) {
-  return docs.map((doc) => ({
-    ...doc,
-    _id: doc._id ? String(doc._id) : undefined,
-  }));
+  return docs.map((doc) =>
+    normalizeCloudifyDoc({
+      ...doc,
+      _id: doc._id ? String(doc._id) : undefined,
+    })
+  );
 }
 
 export async function GET() {
