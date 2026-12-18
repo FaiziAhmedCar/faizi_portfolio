@@ -58,12 +58,34 @@ export const clientReviews = [
   },
 ];
 
+export const TECH_ICON_MAP = {
+  "React.js": cloudifyUrl("/assets/react.svg"),
+  "Next.js": "/assets/nextjs.svg",
+  Vite: cloudifyUrl("/vite.svg"),
+  "Node.js": "/assets/nodejs.svg",
+  "Express.js": "/assets/expressjs.svg",
+  MongoDB: "/assets/mongodb.svg",
+  JavaScript: cloudifyUrl("/assets/javascript.svg"),
+  "Tailwind CSS": cloudifyUrl("assets/tailwindcss.png"),
+  HTML5: cloudifyUrl("/assets/html.svg"),
+  CSS3: "/assets/css.svg",
+  "Three.js": cloudifyUrl("/assets/threejs.svg"),
+  GSAP: cloudifyUrl("/assets/gsap.svg"),
+};
+
+const buildTags = (names) =>
+  names.map((name, index) => ({
+    id: index + 1,
+    name,
+    path: TECH_ICON_MAP[name] || "",
+  }));
+
 export const myProjects = [
   {
     title: "Self-Hosted Cloudify VPS Instance",
     desc: "A self-hosted media management platform built as a Cloudinary alternative for uploading, transforming, and serving images, videos, and 3D assets.",
     subdesc:
-      "Built using the MERN stack, Next.js, Node.js, and MongoDB on VPS infrastructure with full control over media storage, API keys, and CDN delivery.",
+      "Built using the MERN stack (MongoDB, Express.js, React.js, Node.js), Vite, and Tailwind CSS on VPS infrastructure with full control over media storage, API keys, and CDN delivery.",
     href: "https://hp9kznowoq9d56d62na5hqje.72.62.197.236.sslip.io",
     texture: cloudifyUrl("/live/cloudify-scroll"),
     logo: cloudifyUrl("/live/cloudify-logo"),
@@ -73,17 +95,21 @@ export const myProjects = [
       boxShadow: "0px 0px 60px 0px #AA3C304D",
     },
     spotlight: cloudifyUrl("/assets/spotlight1.png"),
-    tags: [
-      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
-      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
-      { id: 3, name: "TailwindCSS", path: cloudifyUrl("assets/tailwindcss.png") },
-    ],
+    tags: buildTags([
+      "React.js",
+      "Vite",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Tailwind CSS",
+      "JavaScript",
+    ]),
   },
   {
     title: "ML7 Production",
     desc: "Modern production and business website for ML7 Production focused on responsive design, clean content presentation, and business requirements.",
     subdesc:
-      "Engineered with Next.js, React.js, JavaScript, HTML5, and CSS3 for fast page loads and seamless cross-device responsiveness.",
+      "Engineered with Next.js, React.js, JavaScript, and Tailwind CSS for fast page loads and seamless cross-device responsiveness.",
     href: "https://ml7production.in",
     texture: cloudifyUrl("/live/ml7production-scroll"),
     logo: cloudifyUrl("/live/ml7production-logo"),
@@ -93,17 +119,13 @@ export const myProjects = [
       boxShadow: "0px 0px 60px 0px #2F6DB54D",
     },
     spotlight: cloudifyUrl("/assets/spotlight2.png"),
-    tags: [
-      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
-      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
-      { id: 3, name: "HTML", path: cloudifyUrl("/assets/html.svg") },
-    ],
+    tags: buildTags(["Next.js", "React.js", "Tailwind CSS", "JavaScript"]),
   },
   {
     title: "Rama Overseas",
     desc: "Professional business website for Rama Overseas featuring responsive frontend implementation and modern web architecture.",
     subdesc:
-      "Built with Next.js, React.js, JavaScript, HTML5, and CSS3 to deliver a reliable, business-ready online presence.",
+      "Built with Next.js, React.js, JavaScript, and Tailwind CSS to deliver a reliable, business-ready online presence.",
     href: "https://ramaoverseas.in",
     texture: cloudifyUrl("/live/ramaoverseas-scroll"),
     logo: cloudifyUrl("/live/ramaoverseas-logo"),
@@ -115,17 +137,13 @@ export const myProjects = [
       boxShadow: "0px 0px 60px 0px rgba(35, 131, 96, 0.3)",
     },
     spotlight: cloudifyUrl("/assets/spotlight3.png"),
-    tags: [
-      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
-      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
-      { id: 3, name: "HTML", path: cloudifyUrl("/assets/html.svg") },
-    ],
+    tags: buildTags(["Next.js", "React.js", "Tailwind CSS", "JavaScript"]),
   },
   {
     title: "Rashmika Mix and Match",
     desc: "Single-vendor e-commerce platform for managing and showcasing products and facilitating smooth online purchasing.",
     subdesc:
-      "Includes product listing and management, cart and checkout flows, responsive customer-facing UI, and full MERN + Next.js backend database integration.",
+      "Includes product listing and management, cart and checkout flows, responsive customer-facing UI built with Next.js, React.js, Tailwind CSS, Node.js, and MongoDB.",
     href: "https://rashmikamixandmatch.com",
     texture: cloudifyUrl("/live/rashmikamixandmatch-scroll"),
     logo: cloudifyUrl("/live/rashmikamixandmatch-logo"),
@@ -135,17 +153,20 @@ export const myProjects = [
       boxShadow: "0px 0px 60px 0px #2F67B64D",
     },
     spotlight: cloudifyUrl("/assets/spotlight4.png"),
-    tags: [
-      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
-      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
-      { id: 3, name: "TailwindCSS", path: cloudifyUrl("assets/tailwindcss.png") },
-    ],
+    tags: buildTags([
+      "Next.js",
+      "React.js",
+      "Tailwind CSS",
+      "Node.js",
+      "MongoDB",
+      "JavaScript",
+    ]),
   },
   {
     title: "RockGain Advisory & Distribution Pvt. Ltd.",
     desc: "Corporate business website for RockGain Advisory & Distribution Pvt. Ltd., implementing a professional financial & advisory web presence.",
     subdesc:
-      "Built with Next.js, React.js, JavaScript, HTML5, and CSS3 with clean information architecture and responsive layouts.",
+      "Built with Next.js, React.js, JavaScript, and Tailwind CSS with clean information architecture and responsive layouts.",
     href: "https://rockgain.in",
     texture: cloudifyUrl("/live/rockgain-scroll"),
     logo: cloudifyUrl("/live/rockgain-logo"),
@@ -155,17 +176,13 @@ export const myProjects = [
       boxShadow: "0px 0px 60px 0px #635BFF4D",
     },
     spotlight: cloudifyUrl("/assets/spotlight5.png"),
-    tags: [
-      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
-      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
-      { id: 3, name: "HTML", path: cloudifyUrl("/assets/html.svg") },
-    ],
+    tags: buildTags(["Next.js", "React.js", "Tailwind CSS", "JavaScript"]),
   },
   {
     title: "Arora Yarn Traders",
     desc: "Single-vendor e-commerce website focused on bath mat products, featuring a full product catalog, detail pages, and online ordering.",
     subdesc:
-      "Built with the MERN stack, Next.js, Node.js, Express.js, and MongoDB for responsive browsing and backend-driven catalog management.",
+      "Built with Next.js, React.js, Tailwind CSS, Node.js, Express.js, and MongoDB for responsive browsing and backend-driven catalog management.",
     href: "https://arorayarntraders.in",
     texture: cloudifyUrl("/live/arorayarntraders-scroll"),
     logo: cloudifyUrl("/live/arorayarntraders-logo"),
@@ -175,11 +192,14 @@ export const myProjects = [
       boxShadow: "0px 0px 60px 0px #AA3C304D",
     },
     spotlight: cloudifyUrl("/assets/spotlight1.png"),
-    tags: [
-      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
-      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
-      { id: 3, name: "TailwindCSS", path: cloudifyUrl("assets/tailwindcss.png") },
-    ],
+    tags: buildTags([
+      "Next.js",
+      "React.js",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+    ]),
   },
   {
     title: "Digital Vibe Solutions",
@@ -195,17 +215,13 @@ export const myProjects = [
       boxShadow: "0px 0px 60px 0px #2F6DB54D",
     },
     spotlight: cloudifyUrl("/assets/spotlight2.png"),
-    tags: [
-      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
-      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
-      { id: 3, name: "HTML", path: cloudifyUrl("/assets/html.svg") },
-    ],
+    tags: buildTags(["Next.js", "React.js", "JavaScript", "HTML5", "CSS3"]),
   },
   {
     title: "Luxury Address",
     desc: "Single-vendor real estate platform for showcasing and managing luxury property listings, details, and inquiries.",
     subdesc:
-      "Built with the MERN stack, Next.js, Node.js, Express.js, and MongoDB for database-driven property listings and responsive real estate browsing.",
+      "Built with Next.js, React.js, Tailwind CSS, Node.js, Express.js, and MongoDB for database-driven property listings and responsive real estate browsing.",
     href: "https://luxuryaddress.in",
     texture: cloudifyUrl("/live/luxuryaddress-scroll"),
     logo: cloudifyUrl("/live/luxuryaddress-logo"),
@@ -215,17 +231,20 @@ export const myProjects = [
       boxShadow: "0px 0px 60px 0px #2F67B64D",
     },
     spotlight: cloudifyUrl("/assets/spotlight3.png"),
-    tags: [
-      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
-      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
-      { id: 3, name: "TailwindCSS", path: cloudifyUrl("assets/tailwindcss.png") },
-    ],
+    tags: buildTags([
+      "Next.js",
+      "React.js",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+    ]),
   },
   {
     title: "Pre-Rented Property",
     desc: "Real estate platform focused on pre-rented investment properties with search, browsing, property details, and backend integration.",
     subdesc:
-      "Built with the MERN stack, Next.js, Node.js, Express.js, and MongoDB to deliver fast, database-backed property discovery.",
+      "Built with Next.js, React.js, Tailwind CSS, Node.js, Express.js, and MongoDB to deliver fast, database-backed property discovery.",
     href: "https://prerentedproperty.in",
     texture: cloudifyUrl("/live/prerentedproperty-scroll"),
     logo: cloudifyUrl("/live/prerentedproperty-logo"),
@@ -235,11 +254,14 @@ export const myProjects = [
       boxShadow: "0px 0px 60px 0px #635BFF4D",
     },
     spotlight: cloudifyUrl("/assets/spotlight4.png"),
-    tags: [
-      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
-      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
-      { id: 3, name: "TailwindCSS", path: cloudifyUrl("assets/tailwindcss.png") },
-    ],
+    tags: buildTags([
+      "Next.js",
+      "React.js",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+    ]),
   },
   {
     title: "Pre-Leased Property",
@@ -255,11 +277,13 @@ export const myProjects = [
       boxShadow: "0px 0px 60px 0px #C79F5B4D",
     },
     spotlight: cloudifyUrl("/assets/spotlight3.png"),
-    tags: [
-      { id: 1, name: "React.js", path: cloudifyUrl("/assets/react.svg") },
-      { id: 2, name: "JavaScript", path: cloudifyUrl("/assets/javascript.svg") },
-      { id: 3, name: "TailwindCSS", path: cloudifyUrl("assets/tailwindcss.png") },
-    ],
+    tags: buildTags([
+      "Next.js",
+      "React.js",
+      "Tailwind CSS",
+      "Node.js",
+      "MongoDB",
+    ]),
   },
   {
     title: "iPhone-15-Clone-site",
@@ -275,33 +299,13 @@ export const myProjects = [
       boxShadow: "0px 0px 60px 0px #AA3C304D",
     },
     spotlight: cloudifyUrl("/assets/spotlight1.png"),
-    tags: [
-      {
-        id: 1,
-        name: "React.js",
-        path: cloudifyUrl("/assets/react.svg"),
-      },
-      {
-        id: 2,
-        name: "TailwindCSS",
-        path: cloudifyUrl("assets/tailwindcss.png"),
-      },
-      {
-        id: 3,
-        name: "JavaScript",
-        path: cloudifyUrl("/assets/javascript.svg"),
-      },
-      {
-        id: 4,
-        name: "Three.js",
-        path: cloudifyUrl("/assets/threejs.svg"),
-      },
-      {
-        id: 5,
-        name: "GSAP",
-        path: cloudifyUrl("/assets/gsap.svg"),
-      },
-    ],
+    tags: buildTags([
+      "React.js",
+      "Tailwind CSS",
+      "JavaScript",
+      "Three.js",
+      "GSAP",
+    ]),
   },
   {
     title: "SpaceX Site Clone",
@@ -317,23 +321,7 @@ export const myProjects = [
       boxShadow: "0px 0px 60px 0px #2F6DB54D",
     },
     spotlight: cloudifyUrl("/assets/spotlight2.png"),
-    tags: [
-      {
-        id: 1,
-        name: "HTML",
-        path: cloudifyUrl("/assets/html.svg"),
-      },
-      {
-        id: 2,
-        name: "TailwindCSS",
-        path: cloudifyUrl("assets/tailwindcss.png"),
-      },
-      {
-        id: 3,
-        name: "JavaScript",
-        path: cloudifyUrl("/assets/javascript.svg"),
-      }, 
-    ],
+    tags: buildTags(["HTML5", "CSS3", "JavaScript"]),
   },
 ];
 

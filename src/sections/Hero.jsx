@@ -27,7 +27,6 @@ const HERO_ROLES = [
 
 const Hero = () => {
   const [mounted, setMounted] = useState(false);
-  const [roleIndex, setRoleIndex] = useState(0);
   const [typedText, setTypedText] = useState(HERO_ROLES[0]);
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
@@ -37,41 +36,42 @@ const Hero = () => {
     setMounted(true);
   }, []);
 
-  // Typewriter / kinetic role cycling effect
+  // Typewriter / kinetic role cycling effect (hold -> erase -> type next -> hold)
   useEffect(() => {
-    let charIdx = HERO_ROLES[roleIndex].length;
-    let deleting = false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let roleIdx = 0;
+    let charIdx = HERO_ROLES[0].length;
+    let deleting = true;
     let timeoutId;
 
     const tick = () => {
-      const target = HERO_ROLES[roleIndex];
-      if (!deleting) {
-        if (charIdx < target.length) {
-          charIdx += 1;
-          setTypedText(target.slice(0, charIdx));
-          timeoutId = setTimeout(tick, 45);
-        } else {
-          deleting = true;
-          timeoutId = setTimeout(tick, 2200);
-        }
-      } else {
+      const target = HERO_ROLES[roleIdx];
+      if (deleting) {
         if (charIdx > 0) {
           charIdx -= 1;
           setTypedText(target.slice(0, charIdx));
-          timeoutId = setTimeout(tick, 26);
+          timeoutId = setTimeout(tick, 28);
         } else {
-          setRoleIndex((prev) => (prev + 1) % HERO_ROLES.length);
+          deleting = false;
+          roleIdx = (roleIdx + 1) % HERO_ROLES.length;
+          timeoutId = setTimeout(tick, 220);
+        }
+      } else {
+        if (charIdx < target.length) {
+          charIdx += 1;
+          setTypedText(target.slice(0, charIdx));
+          timeoutId = setTimeout(tick, 50);
+        } else {
+          deleting = true;
+          timeoutId = setTimeout(tick, 2000);
         }
       }
     };
 
-    timeoutId = setTimeout(() => {
-      deleting = true;
-      tick();
-    }, 2400);
-
+    timeoutId = setTimeout(tick, 2000);
     return () => clearTimeout(timeoutId);
-  }, [roleIndex]);
+  }, []);
 
   // Entrance & scroll-linked parallax
   useGSAP(

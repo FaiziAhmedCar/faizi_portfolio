@@ -14,6 +14,52 @@ import { cloudifyUrl } from "../lib/cloudify";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const TECH_NAME_ALIASES = {
+  TailwindCSS: "Tailwind CSS",
+  "Tailwind css": "Tailwind CSS",
+  HTML: "HTML5",
+  CSS: "CSS3",
+};
+
+function formatTechName(name = "") {
+  const trimmed = String(name).trim();
+  return TECH_NAME_ALIASES[trimmed] || trimmed;
+}
+
+/**
+ * Shared technology pill displaying icon + legible label in showcase and grid cards.
+ */
+function TechTagBadge({ tag, variant = "compact" }) {
+  const label = formatTechName(tag?.name);
+  if (!label) return null;
+  const isThree = /three\.?js/i.test(label);
+  const isShowcase = variant === "showcase";
+
+  return (
+    <div
+      className={
+        isShowcase
+          ? "flex items-center gap-2 px-3 py-1.5 rounded-lg bg-neutral-100 bg-opacity-10 border border-white/10 backdrop-filter backdrop-blur-lg transition-all duration-300 hover:bg-opacity-20 hover:border-indigo-400/50 hover:shadow-[0_0_16px_rgba(99,102,241,0.3)]"
+          : "flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 bg-opacity-10 backdrop-filter backdrop-blur-lg"
+      }
+    >
+      {tag?.path && (
+        <img
+          src={tag.path}
+          alt=""
+          aria-hidden="true"
+          className={`${isShowcase ? "w-4 h-4" : "w-3.5 h-3.5"} object-contain shrink-0 ${
+            isThree ? "brightness-0 invert" : ""
+          }`}
+        />
+      )}
+      <span className={isShowcase ? "text-xs sm:text-sm font-medium text-white-800" : "text-xs text-white-700"}>
+        {label}
+      </span>
+    </div>
+  );
+}
+
 const Projects = ({ projects = myProjects }) => {
   const projectList = projects.length > 0 ? projects : myProjects;
   const projectCount = projectList.length;
@@ -139,23 +185,27 @@ const Projects = ({ projects = myProjects }) => {
             <p className="animatedText">{currentProject.desc}</p>
             <p className="animatedText">{currentProject.subdesc}</p>
           </div>
-          <div className="flex items-center justify-center flex-wrap gap-5">
-            <div className="flex items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center flex-wrap gap-2.5">
               {(currentProject.tags || []).map((tag, index) => (
-                <div key={index} className="tech-logo">
-                  <img src={tag.path} alt={tag.name} />
-                </div>
+                <TechTagBadge
+                  key={tag.id || `${tag.name}-${index}`}
+                  tag={tag}
+                  variant="showcase"
+                />
               ))}
             </div>
-            <a
-              href={currentProject.href}
-              className="flex items-center gap-2 cursor-pointer text-white-600 hover:text-white transition-colors"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <p>Check Live Site</p>
-              <img src={cloudifyUrl("/assets/arrow-up.png")} alt="arrow" className="w-3 h-3" />
-            </a>
+            {currentProject.href && (
+              <a
+                href={currentProject.href}
+                className="flex items-center gap-2 shrink-0 cursor-pointer text-white-600 hover:text-white transition-colors"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <p>Check Live Site</p>
+                <img src={cloudifyUrl("/assets/arrow-up.png")} alt="arrow" className="w-3 h-3" />
+              </a>
+            )}
           </div>
           <div className="flex justify-between items-center mt-7">
             <button
@@ -302,19 +352,11 @@ const Projects = ({ projects = myProjects }) => {
 
                   <div className="flex items-center flex-wrap gap-2">
                     {(project.tags || []).map((tag, tagIdx) => (
-                      <div
+                      <TechTagBadge
                         key={tag.id || `${tag.name}-${tagIdx}`}
-                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-100 bg-opacity-10 backdrop-filter backdrop-blur-lg"
-                      >
-                        {tag.path && (
-                          <img
-                            src={tag.path}
-                            alt={tag.name}
-                            className="w-3.5 h-3.5 object-contain"
-                          />
-                        )}
-                        <span className="text-xs text-white-700">{tag.name}</span>
-                      </div>
+                        tag={tag}
+                        variant="compact"
+                      />
                     ))}
                   </div>
                 </div>
