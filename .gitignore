@@ -58,5 +58,8 @@ next-env.d.ts
 *.sln
 *.sw?
 
-# 3D models (hosted on Cloudify)
-/public/models/
+# 3D models (keep large raw FBX/GLB assets ignored; track optimized production bundles)
+/public/models/*
+!/public/models/gaming_setup1.glb
+!/public/models/character.glb
+!/public/models/character-animations.json

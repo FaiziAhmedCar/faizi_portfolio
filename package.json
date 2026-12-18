@@ -15,6 +15,7 @@
     "@gsap/react": "^2.1.2",
     "@react-three/drei": "^10.0.4",
     "@react-three/fiber": "^9.0.4",
+    "@vercel/analytics": "^2.0.1",
     "eslint-config-next": "^15.5.29",
     "gsap": "^3.12.7",
     "leva": "^0.10.0",

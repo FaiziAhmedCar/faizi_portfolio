@@ -1,4 +1,5 @@
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { cloudifyUrl } from "../lib/cloudify";
 import { getSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "../lib/seo";
@@ -95,7 +96,10 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={generalSans.variable}>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
