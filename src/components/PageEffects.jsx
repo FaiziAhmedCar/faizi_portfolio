@@ -1,77 +1,134 @@
 'use client';
 
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef } from "react";
 
-gsap.registerPlugin(ScrollTrigger);
-
+/**
+ * Global ambient background gradients, scroll progress bar, and batched
+ * IntersectionObserver scroll reveals without blocking initial paint or GSAP reflows.
+ */
 export default function PageEffects() {
-  const [showIntro, setShowIntro] = useState(true);
-  const [introFading, setIntroFading] = useState(false);
   const progressBarRef = useRef(null);
-  const orbOneRef = useRef(null);
-  const orbTwoRef = useRef(null);
 
   useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setShowIntro(false);
-      return;
-    }
-    const fadeTimer = setTimeout(() => setIntroFading(true), 520);
-    const hideTimer = setTimeout(() => setShowIntro(false), 980);
+    const progressEl = progressBarRef.current;
+    let maxScroll = Math.max(
+      1,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+    let rafId = null;
+
+    const updateProgress = () => {
+      rafId = null;
+      if (!progressEl) return;
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateProgress);
+    };
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            maxScroll = Math.max(
+              1,
+              document.documentElement.scrollHeight - window.innerHeight
+            );
+            onScroll();
+          })
+        : null;
+
+    resizeObserver?.observe(document.documentElement);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
     return () => {
-      clearTimeout(fadeTimer);
-      clearTimeout(hideTimer);
+      window.removeEventListener("scroll", onScroll);
+      resizeObserver?.disconnect();
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      if (progressBarRef.current) {
-        gsap.to(progressBarRef.current, {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: document.documentElement,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 0.15,
-          },
-        });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof IntersectionObserver === "undefined") return;
+
+    const targets = Array.from(document.querySelectorAll("[data-reveal]"));
+    if (targets.length === 0) return;
+
+    const viewportH = window.innerHeight;
+    let observer;
+    let cleanupScrollCheck;
+
+    // Batch all geometric reads before any class writes to prevent forced reflows
+    const initRaf = window.requestAnimationFrame(() => {
+      const belowFold = [];
+      for (const el of targets) {
+        if (el.getBoundingClientRect().top > viewportH * 0.95) {
+          belowFold.push(el);
+        }
+      }
+      if (belowFold.length === 0) return;
+
+      for (const el of belowFold) {
+        el.classList.add("reveal-pending");
       }
 
-      if (orbOneRef.current) {
-        gsap.to(orbOneRef.current, {
-          yPercent: 35,
-          xPercent: -10,
-          ease: "none",
-          scrollTrigger: {
-            trigger: document.documentElement,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: true,
-          },
-        });
+      const revealVisible = (el) => {
+        el.classList.remove("reveal-pending");
+        el.classList.add("reveal-visible");
+        observer?.unobserve(el);
+      };
+
+      // Also reveal any elements skipped over during fast programmatic/anchor scrolling
+      const flushScrolledPast = () => {
+        const thresholdY = window.innerHeight * 1.02;
+        const ready = [];
+        for (const el of belowFold) {
+          if (el.classList.contains("reveal-pending") && el.getBoundingClientRect().top <= thresholdY) {
+            ready.push(el);
+          }
+        }
+        ready.forEach(revealVisible);
+      };
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
+              revealVisible(entry.target);
+            }
+          }
+        },
+        { rootMargin: "0px 0px -4% 0px", threshold: 0.02 }
+      );
+
+      for (const el of belowFold) {
+        observer.observe(el);
       }
 
-      if (orbTwoRef.current) {
-        gsap.to(orbTwoRef.current, {
-          yPercent: -30,
-          xPercent: 12,
-          ease: "none",
-          scrollTrigger: {
-            trigger: document.documentElement,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: true,
-          },
+      let scrollCheckRaf = null;
+      const onScrollCheck = () => {
+        if (scrollCheckRaf !== null) return;
+        scrollCheckRaf = window.requestAnimationFrame(() => {
+          scrollCheckRaf = null;
+          flushScrolledPast();
         });
-      }
+      };
+      window.addEventListener("scroll", onScrollCheck, { passive: true });
+      cleanupScrollCheck = () => {
+        window.removeEventListener("scroll", onScrollCheck);
+        if (scrollCheckRaf !== null) window.cancelAnimationFrame(scrollCheckRaf);
+      };
     });
 
-    return () => ctx.revert();
+    return () => {
+      window.cancelAnimationFrame(initRaf);
+      observer?.disconnect();
+      cleanupScrollCheck?.();
+    };
   }, []);
 
   return (
@@ -80,71 +137,31 @@ export default function PageEffects() {
       <div className="fixed top-0 left-0 right-0 h-[2.5px] z-[60] pointer-events-none bg-transparent">
         <div
           ref={progressBarRef}
-          className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-indigo-500 via-sky-400 to-purple-500 shadow-[0_0_10px_rgba(99,102,241,0.8)]"
+          className="h-full w-full origin-left bg-gradient-to-r from-indigo-500 via-sky-400 to-purple-500 will-change-transform"
+          style={{ transform: "scaleX(0)" }}
         />
       </div>
 
-      {/* Ambient background floating & scroll-linked parallax orbs */}
+      {/* Lightweight radial-gradient ambient orbs (avoids expensive mobile blur filters) */}
       <div
         aria-hidden="true"
         className="fixed inset-0 -z-10 pointer-events-none overflow-hidden"
       >
         <div
-          ref={orbOneRef}
-          className="absolute -top-32 -left-32 w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] rounded-full bg-indigo-600/10 blur-[130px] animate-float-slow"
+          className="hidden sm:block absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full animate-float-slow"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, transparent 70%)",
+          }}
         />
         <div
-          ref={orbTwoRef}
-          className="absolute top-1/2 -right-36 w-[380px] h-[380px] sm:w-[520px] sm:h-[520px] rounded-full bg-sky-500/10 blur-[130px] animate-float-reverse"
+          className="hidden sm:block absolute top-1/2 -right-36 w-[480px] h-[480px] rounded-full animate-float-reverse"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, transparent 70%)",
+          }}
         />
-        <div className="absolute bottom-0 left-1/3 w-[320px] h-[320px] rounded-full bg-purple-600/10 blur-[120px] animate-pulse-slow" />
       </div>
-
-      {/* Quick intro preloader */}
-      {showIntro && (
-        <div
-          aria-hidden="true"
-          className={`fixed inset-0 z-[100] bg-[#010103] flex flex-col items-center justify-center gap-5 transition-all duration-500 ease-out ${
-            introFading ? "opacity-0 -translate-y-4 pointer-events-none" : "opacity-100"
-          }`}
-        >
-          <div className="relative flex items-center justify-center">
-            <svg className="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
-              <circle
-                cx="40"
-                cy="40"
-                r="34"
-                fill="none"
-                stroke="rgba(99,102,241,0.18)"
-                strokeWidth="3"
-              />
-              <circle
-                cx="40"
-                cy="40"
-                r="34"
-                fill="none"
-                stroke="url(#introGrad)"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeDasharray="214"
-                className="animate-intro-ring"
-              />
-              <defs>
-                <linearGradient id="introGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#818cf8" />
-                  <stop offset="100%" stopColor="#38bdf8" />
-                </linearGradient>
-              </defs>
-            </svg>
-            <span className="absolute text-lg font-bold tracking-tight text-white">
-              Faizi
-            </span>
-          </div>
-          <div className="w-40 h-1 rounded-full bg-black-300 overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-indigo-500 to-sky-400 animate-intro-bar" />
-          </div>
-        </div>
-      )}
     </>
   );
 }

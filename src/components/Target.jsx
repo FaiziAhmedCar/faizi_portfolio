@@ -1,21 +1,17 @@
 import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
+import { useFrame } from "@react-three/fiber";
 
-const Target = (props) => {
+const Target = ({ position = [0, 0, 0], ...props }) => {
   const targetRef = useRef();
+  const baseY = Array.isArray(position) ? position[1] : 0;
 
-  useGSAP(() => {
-    gsap.to(targetRef.current.position, {
-      y: targetRef.current.position.y + 0.5,
-      duration: 1.5,
-      repeat: -1,
-      yoyo: true,
-    });
+  useFrame(({ clock }) => {
+    if (!targetRef.current) return;
+    targetRef.current.position.y = baseY + Math.sin(clock.elapsedTime * 2) * 0.25 + 0.25;
   });
 
   return (
-    <group {...props} ref={targetRef} rotation={[0, Math.PI / 5, 0]}>
+    <group {...props} position={position} ref={targetRef} rotation={[0, Math.PI / 5, 0]}>
       {/* Stand base */}
       <mesh position={[0, -0.9, 0]}>
         <cylinderGeometry args={[0.55, 0.65, 0.1, 32]} />

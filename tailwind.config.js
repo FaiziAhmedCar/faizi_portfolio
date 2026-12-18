@@ -8,7 +8,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        generalsans: ['General Sans', 'sans-serif'],
+        generalsans: ['var(--font-general-sans)', 'system-ui', 'sans-serif'],
       },
       colors: {
         black: {

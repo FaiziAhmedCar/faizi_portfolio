@@ -1,4 +1,4 @@
-import React from "react";
+import Image from "next/image";
 import { cloudifyUrl } from "../lib/cloudify";
 
 const Footer = () => {
@@ -18,9 +18,11 @@ const Footer = () => {
             aria-label="Faizi Ahmed GitHub profile"
             className="flex items-center justify-center w-full h-full"
           >
-            <img
+            <Image
               src={cloudifyUrl("/assets/github.svg")}
               alt="GitHub"
+              width={24}
+              height={24}
               className="w-3/5 h-3/5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
             />
           </a>
@@ -33,9 +35,11 @@ const Footer = () => {
             aria-label="Faizi Ahmed LinkedIn profile"
             className="flex items-center justify-center w-full h-full"
           >
-            <img
+            <Image
               src={cloudifyUrl("/assets/linkedin.png")}
               alt="LinkedIn"
+              width={24}
+              height={24}
               className="w-3/5 h-3/5 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6"
             />
           </a>

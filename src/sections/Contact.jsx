@@ -1,37 +1,13 @@
 'use client';
 
-import React, { useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useRef, useState } from "react";
+import Image from "next/image";
 import { cloudifyUrl } from "../lib/cloudify";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const Contact = () => {
   const sectionRef = useRef(null);
   const formRef = useRef();
   const [loading, setLoading] = useState(false);
-
-  useGSAP(
-    () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      gsap.from(".contact-reveal", {
-        y: 30,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 82%",
-          once: true,
-        },
-      });
-    },
-    { scope: sectionRef }
-  );
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -72,7 +48,7 @@ const Contact = () => {
     <section ref={sectionRef} className="c-space my-16 sm:my-20" id="contact" >
       <div className="relative flex items-center justify-center flex-col grid-container shadow-inner shadow-white-500 py-8 sm:py-16">
         <div className="contact-container py-4 sm:py-10">
-          <div className="contact-reveal flex items-center gap-3">
+          <div data-reveal="" className="contact-reveal flex items-center gap-3">
             <h2 className="head-text">Let&apos;s get in touch</h2>
             {/* Animated SVG signal waves */}
             <svg className="w-7 h-7 text-indigo-400 shrink-0" viewBox="0 0 24 24" fill="none">
@@ -93,7 +69,7 @@ const Contact = () => {
               />
             </svg>
           </div>
-          <p className="contact-reveal text-base sm:text-lg text-white-600 mt-3 ">
+          <p data-reveal="" style={{ "--reveal-delay": "60ms" }} className="contact-reveal text-base sm:text-lg text-white-600 mt-3 ">
             If you have any questions or would like to work together, please
             don't hesitate to contact me.
           </p>
@@ -102,7 +78,7 @@ const Contact = () => {
             onSubmit={handelSubmit}
             className="mt-10 flex flex-col space-y-6"
           >
-            <label className="contact-reveal space-y-3">
+            <label data-reveal="" style={{ "--reveal-delay": "100ms" }} className="contact-reveal space-y-3">
               <span className="field-label">Full Name</span>
               <input
                 type="text"
@@ -114,7 +90,7 @@ const Contact = () => {
                 placeholder="eg: Faizi Ahmed"
               />
             </label>
-            <label className="contact-reveal space-y-3">
+            <label data-reveal="" style={{ "--reveal-delay": "140ms" }} className="contact-reveal space-y-3">
               <span className="field-label">Email</span>
               <input
                 type="email"
@@ -126,7 +102,7 @@ const Contact = () => {
                 placeholder="eg: faiziahmedcar@gmail.com"
               />
             </label>
-            <label className="contact-reveal space-y-3">
+            <label data-reveal="" style={{ "--reveal-delay": "180ms" }} className="contact-reveal space-y-3">
               <span className="field-label">Message</span>
               <textarea
                 name="message"
@@ -148,9 +124,11 @@ const Contact = () => {
                 className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/10 to-transparent"
               />
               <span className="relative z-10">{loading ? "Sending..." : "Send Message"}</span>
-              <img
+              <Image
                 src={cloudifyUrl("./assets/arrow-up.png")}
                 alt="arrow-up"
+                width={10}
+                height={10}
                 className="field-btn_arrow relative z-10 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </button>

@@ -1,6 +1,19 @@
+import localFont from "next/font/local";
 import "./globals.css";
 import { cloudifyUrl } from "../lib/cloudify";
 import { getSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "../lib/seo";
+
+const generalSans = localFont({
+  src: [
+    { path: "./fonts/GeneralSans-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/GeneralSans-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/GeneralSans-Semibold.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/GeneralSans-Bold.woff2", weight: "700", style: "normal" },
+  ],
+  display: "swap",
+  variable: "--font-general-sans",
+  fallback: ["system-ui", "sans-serif"],
+});
 
 const siteUrl = getSiteUrl();
 const title = SITE_TITLE;
@@ -81,7 +94,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={generalSans.variable}>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

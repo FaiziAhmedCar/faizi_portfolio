@@ -1,23 +1,12 @@
 'use client';
 
-import { Canvas } from "@react-three/fiber";
-import MySetup from "./../components/MySetup";
-import CanvasLoader from "./../components/CanvasLoader";
-import { Suspense, useEffect, useRef, useState } from "react";
-import { PerspectiveCamera } from "@react-three/drei";
-import { useMediaQuery } from "react-responsive";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { calculateSizes } from "../constants";
-import Target from "../components/Target";
-import ReactLogo from "../components/ReactLogo";
-import Cube from "../components/Cube";
-import Rings from "./../components/Ring";
-import HeroCamera from "../components/HeroCamera";
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 import Button from "../components/Button";
 
-gsap.registerPlugin(ScrollTrigger);
+const HeroCanvas = dynamic(() => import("../components/HeroCanvas"), {
+  ssr: false,
+});
 
 const HERO_ROLES = [
   "MERN & Next.js Specialist",
@@ -26,14 +15,20 @@ const HERO_ROLES = [
 ];
 
 const Hero = () => {
-  const [mounted, setMounted] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
   const [typedText, setTypedText] = useState(HERO_ROLES[0]);
-  const sectionRef = useRef(null);
-  const headerRef = useRef(null);
-  const ctaRef = useRef(null);
 
+  // Defer heavy WebGL setup until after initial text paint / LCP
   useEffect(() => {
-    setMounted(true);
+    let cancelId;
+    if (typeof window.requestIdleCallback === "function") {
+      cancelId = window.requestIdleCallback(() => setCanvasReady(true), {
+        timeout: 450,
+      });
+      return () => window.cancelIdleCallback?.(cancelId);
+    }
+    cancelId = window.setTimeout(() => setCanvasReady(true), 150);
+    return () => window.clearTimeout(cancelId);
   }, []);
 
   // Typewriter / kinetic role cycling effect (hold -> erase -> type next -> hold)
@@ -73,65 +68,19 @@ const Hero = () => {
     return () => clearTimeout(timeoutId);
   }, []);
 
-  // Entrance & scroll-linked parallax
-  useGSAP(
-    () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      gsap.from(".hero-reveal", {
-        y: 26,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.12,
-        delay: 0.35,
-        ease: "power3.out",
-      });
-
-      if (headerRef.current && sectionRef.current) {
-        gsap.to(headerRef.current, {
-          y: -55,
-          opacity: 0.35,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      }
-    },
-    { scope: sectionRef }
-  );
-
-  const isSmall = useMediaQuery({ maxWidth: 440 });
-  const isMobile = useMediaQuery({
-    minWidth: 441,
-    maxWidth: 768,
-  });
-  const isTablet = useMediaQuery({
-    minWidth: 769,
-    maxWidth: 1024,
-  });
-
-  const size = calculateSizes(isSmall, isMobile, isTablet);
   return (
     <section
-      ref={sectionRef}
       className="min-h-[640px] sm:min-h-screen w-full flex flex-col relative overflow-hidden"
       id="home"
     >
-      <div
-        ref={headerRef}
-        className="w-full mx-auto flex flex-col sm:mt-36 mt-24 c-space gap-2.5 relative z-10 items-center text-center"
-      >
-        <p className="hero-reveal sm:text-3xl text-xl text-white font-medium font-generalsans">
+      <div className="w-full mx-auto flex flex-col sm:mt-36 mt-24 c-space gap-2.5 relative z-10 items-center text-center">
+        <p className="sm:text-3xl text-xl text-white font-medium font-generalsans">
           Hi, I&apos;m Faizi Ahmed! <span className="waving-hand">🤟</span>
         </p>
-        <h1 className="hero-reveal hero_tag text-gray_gradient">
+        <h1 className="hero_tag text-gray_gradient">
           Full-Stack Web Developer
         </h1>
-        <p className="hero-reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-black-300 bg-black-200/80 text-xs sm:text-sm text-indigo-300 font-medium min-h-[32px]">
+        <p className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-black-300 bg-black-200/80 text-xs sm:text-sm text-indigo-300 font-medium min-h-[32px]">
           <span className="w-2 h-2 rounded-full bg-indigo-400 shrink-0" />
           <span>{typedText}</span>
           <span
@@ -141,38 +90,9 @@ const Hero = () => {
         </p>
       </div>
       <div className="w-full h-full absolute inset-0 pointer-events-none sm:pointer-events-auto">
-        {mounted && (
-        <Canvas className="w-full h-full" style={{ touchAction: "pan-y" }}>
-          <Suspense fallback={<CanvasLoader />}>
-            <PerspectiveCamera makeDefault position={[0, 0, 30]} />
-
-            <HeroCamera isMobile={isMobile}>
-              <MySetup
-                scale={size.deskScale}
-                position={size.deskPosition}
-                rotation={[0, 0.1, -0.01]}
-              />
-            </HeroCamera>
-
-            <group>
-              <Target position={size.targetPosition} scale={size.targetScale} />
-              <ReactLogo
-                position={size.reactLogoPosition}
-                scale={size.reactLogoScale}
-              />
-              <Cube position={size.cubePosition} scale={size.cubeScale} />
-              <Rings position={size.ringPosition} scale={size.ringScale} />
-            </group>
-            <ambientLight intensity={0.9} />
-            <directionalLight position={[5, 5, 1]} intensity={5} />
-          </Suspense>
-        </Canvas>
-        )}
+        {canvasReady && <HeroCanvas />}
       </div>
-      <div
-        ref={ctaRef}
-        className="hero-reveal absolute bottom-6 left-0 right-0 w-full z-10 c-space flex flex-col items-center gap-3"
-      >
+      <div className="absolute bottom-6 left-0 right-0 w-full z-10 c-space flex flex-col items-center gap-3">
         <a href="#about" className="block w-full sm:w-fit mx-auto">
           <Button
             name="Let's work together"

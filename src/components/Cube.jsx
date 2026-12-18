@@ -1,6 +1,5 @@
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 import { useRef, useState } from "react";
+import { useFrame } from "@react-three/fiber";
 import { Float, useGLTF, useTexture } from "@react-three/drei";
 import { cloudifyUrl } from "../lib/cloudify";
 
@@ -12,20 +11,11 @@ const Cube = ({ ...props }) => {
   const cubeRef = useRef();
   const [hovered, setHovered] = useState(false);
 
-  useGSAP(() => {
-    gsap
-      .timeline({
-        repeat: -1,
-        repeatDelay: 0.5,
-      })
-      .to(cubeRef.current.rotation, {
-        y: hovered ? "+=2" : `+=${Math.PI * 2}`,
-        x: hovered ? "+=2" : `-=${Math.PI * 2}`,
-        duration: 2.5,
-        stagger: {
-          each: 0.15,
-        },
-      });
+  useFrame((_, delta) => {
+    if (!cubeRef.current) return;
+    const speed = hovered ? 1.8 : 0.85;
+    cubeRef.current.rotation.y += delta * speed;
+    cubeRef.current.rotation.x -= delta * speed;
   });
 
   return (

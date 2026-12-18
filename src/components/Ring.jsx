@@ -1,7 +1,6 @@
-import { useGSAP } from '@gsap/react';
-import { Center, useTexture } from '@react-three/drei';
-import gsap from 'gsap';
-import { useCallback, useRef } from 'react';
+import { useTexture } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
+import { useCallback, useEffect, useRef } from 'react';
 import { cloudifyUrl } from '../lib/cloudify';
 
 const Rings = ({ position }) => {
@@ -14,35 +13,20 @@ const Rings = ({ position }) => {
 
   const texture = useTexture(cloudifyUrl('textures/rings.png'));
 
-  useGSAP(
-    () => {
-      if (refList.current.length === 0) return;
+  useEffect(() => {
+    refList.current.forEach((r) => {
+      r.position.set(position[0], position[1], position[2]);
+    });
+  }, [position]);
 
-      refList.current.forEach((r) => {
-        r.position.set(position[0], position[1], position[2]);
-      });
-
-      gsap
-        .timeline({
-          repeat: -1,
-          repeatDelay: 0.5,
-        })
-        .to(
-          refList.current.map((r) => r.rotation),
-          {
-            y: `+=${Math.PI * 2}`,
-            x: `-=${Math.PI * 2}`,
-            duration: 2.5,
-            stagger: {
-              each: 0.15,
-            },
-          },
-        );
-    },
-    {
-      dependencies: position,
-    },
-  );
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime;
+    refList.current.forEach((r, idx) => {
+      const phase = t * 0.9 - idx * 0.15;
+      r.rotation.y = phase;
+      r.rotation.x = -phase;
+    });
+  });
 
   return (
     // <Center>

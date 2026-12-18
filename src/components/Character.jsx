@@ -1,9 +1,8 @@
 import React, { useEffect } from "react";
-import { useFrame, useGraph } from "@react-three/fiber";
-import { useAnimations, useFBX, useGLTF } from "@react-three/drei";
+import { useFrame, useGraph, useLoader } from "@react-three/fiber";
+import { useAnimations, useGLTF } from "@react-three/drei";
 import { SkeletonUtils } from "three-stdlib";
 import * as THREE from "three";
-import { cloudifyUrl } from "../lib/cloudify";
 
 const Character = ({ animationName = "idle", groundY, surfaceRef, ...props }) => {
   const group = React.useRef();
@@ -16,7 +15,11 @@ const Character = ({ animationName = "idle", groundY, surfaceRef, ...props }) =>
   const downDir = React.useMemo(() => new THREE.Vector3(0, -1, 0), []);
   const tempVec = React.useMemo(() => new THREE.Vector3(), []);
   const tempBox = React.useMemo(() => new THREE.Box3(), []);
-  const { scene } = useGLTF(cloudifyUrl("/models/animations/character.glb"));
+  const lastRayX = React.useRef(999);
+  const lastRayZ = React.useRef(999);
+  const cachedSurfaceY = React.useRef(groundY ?? props.position?.[1] ?? 0);
+  const { scene } = useGLTF("/models/character.glb");
+  const rawAnimations = useLoader(THREE.FileLoader, "/models/character-animations.json");
   const clone = React.useMemo(() => SkeletonUtils.clone(scene), [scene]);
   const { nodes, materials } = useGraph(clone);
 
@@ -30,48 +33,12 @@ const Character = ({ animationName = "idle", groundY, surfaceRef, ...props }) =>
     return found;
   }, [clone]);
 
-  const { animations: idleAnimations } = useFBX(cloudifyUrl("/models/animations/idle.fbx"));
-  const { animations: startWalkAnimations } = useFBX(
-    cloudifyUrl("/models/animations/Start_Walking.fbx")
-  );
-  const { animations: robotDanceAnimations } = useFBX(
-    cloudifyUrl("/models/animations/Robot_Dance.fbx")
-  );
-  const { animations: turnToRunAnimations } = useFBX(
-    cloudifyUrl("/models/animations/Turn_To_Running.fbx")
-  );
-  const { animations: breakDanceAnimations } = useFBX(
-    cloudifyUrl("/models/animations/Breakdance_Spin.fbx")
-  );
+  const clips = React.useMemo(() => {
+    const parsed = typeof rawAnimations === "string" ? JSON.parse(rawAnimations) : rawAnimations;
+    return Object.values(parsed).map((clipJson) => THREE.AnimationClip.parse(clipJson));
+  }, [rawAnimations]);
 
-  idleAnimations[0].name = "idle";
-  startWalkAnimations[0].name = "walk";
-  robotDanceAnimations[0].name = "robot";
-  turnToRunAnimations[0].name = "run";
-  breakDanceAnimations[0].name = "spin";
-
-  // Keep character centered on the standing platform during locomotion clips
-  [startWalkAnimations[0], turnToRunAnimations[0], robotDanceAnimations[0], breakDanceAnimations[0]].forEach((clip) => {
-    clip.tracks.forEach((track) => {
-      if (track.name.endsWith(".position")) {
-        for (let i = 0; i < track.values.length; i += 3) {
-          track.values[i] = 0;     // X
-          track.values[i + 2] = 0; // Z
-        }
-      }
-    });
-  });
-
-  const { actions } = useAnimations(
-    [
-      idleAnimations[0],
-      startWalkAnimations[0],
-      robotDanceAnimations[0],
-      turnToRunAnimations[0],
-      breakDanceAnimations[0],
-    ],
-    group
-  );
+  const { actions } = useAnimations(clips, group);
   useEffect(() => {
     const action = actions[animationName] || actions.idle;
     if (!action) return;
@@ -117,16 +84,22 @@ const Character = ({ animationName = "idle", groundY, surfaceRef, ...props }) =>
       }
     }
 
-    let surfaceY = groundY ?? props.position?.[1] ?? 0;
+    let surfaceY = cachedSurfaceY.current;
     if (surfaceRef?.current) {
-      rayOrigin.set(lowestX, lowestY + 2.0, lowestZ);
-      raycaster.set(rayOrigin, downDir);
-      const hits = raycaster.intersectObject(surfaceRef.current, true);
-      if (hits.length > 0) {
-        surfaceY = hits[0].point.y + 0.001;
-      } else {
-        isGrounded.current = false;
-        return;
+      const movedHoriz = Math.abs(lowestX - lastRayX.current) + Math.abs(lowestZ - lastRayZ.current);
+      if (!isGrounded.current || movedHoriz > 0.02) {
+        rayOrigin.set(lowestX, lowestY + 2.0, lowestZ);
+        raycaster.set(rayOrigin, downDir);
+        const hits = raycaster.intersectObject(surfaceRef.current, true);
+        if (hits.length > 0) {
+          surfaceY = hits[0].point.y + 0.001;
+          cachedSurfaceY.current = surfaceY;
+          lastRayX.current = lowestX;
+          lastRayZ.current = lowestZ;
+        } else {
+          isGrounded.current = false;
+          return;
+        }
       }
     }
 
@@ -230,6 +203,6 @@ const Character = ({ animationName = "idle", groundY, surfaceRef, ...props }) =>
 };
 
 if (typeof window !== "undefined") {
-  useGLTF.preload(cloudifyUrl("/models/animations/character.glb"));
+  useGLTF.preload("/models/character.glb");
 }
 export default Character;

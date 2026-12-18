@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { navLinks } from "../constants/index.js";
 import { cloudifyUrl } from "../lib/cloudify";
 
@@ -101,9 +102,13 @@ const Navbar = () => {
             href="/"
             className="text-neutral-400 hover:text-white font-bold text-xl transition-colors shrink-0"
           >
-            <img
+            <Image
               src={cloudifyUrl("/assets/FAIZI_LOGO.webp")}
               alt="Faizi logo"
+              width={64}
+              height={64}
+              priority
+              sizes="(max-width: 640px) 40px, (max-width: 768px) 48px, 64px"
               className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 rounded-lg transition-transform duration-300 hover:scale-105 hover:-rotate-3 object-contain"
             />
           </Link>
@@ -113,11 +118,15 @@ const Navbar = () => {
             aria-label="toggle menu"
             aria-expanded={isOpen}
           >
-            <img
-              src={cloudifyUrl(isOpen ? "assets/close.svg" : "assets/menu.svg")}
-              alt="toggle"
-              className="w-6 h-6 transition-all"
-            />
+            {isOpen ? (
+              <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            )}
           </button>
           <nav className="sm:flex hidden">
             <NavItems />

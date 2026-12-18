@@ -1,12 +1,11 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
 import { useGLTF, useVideoTexture } from "@react-three/drei";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import { cloudifyUrl } from "../lib/cloudify";
 
 const DemoComputer = (props) => {
-  const group = React.useRef();
-  const { nodes, materials} = useGLTF(cloudifyUrl("./models/computer.glb"));
+  const group = useRef();
+  const { nodes, materials } = useGLTF(cloudifyUrl("./models/computer.glb"));
 
   const txt = useVideoTexture(
     props.texture ? props.texture : cloudifyUrl("/textures/project/project1.mp4"),
@@ -16,14 +15,18 @@ const DemoComputer = (props) => {
     if (txt) {
       txt.flipY = false;
     }
+    if (group.current) {
+      group.current.rotation.y = Math.PI / 2;
+    }
   }, [txt]);
-  useGSAP(() => {
-    gsap.from(group.current.rotation, {
-      y: Math.PI / 2,
-      duration: 1,
-      ease: "power3.out",
-    });
-  }, [txt]);
+
+  useFrame((_, delta) => {
+    if (!group.current || group.current.rotation.y <= 0.001) return;
+    group.current.rotation.y = Math.max(
+      0,
+      group.current.rotation.y - delta * 2.2 * Math.max(0.25, group.current.rotation.y)
+    );
+  });
 
   return (
     <group ref={group} {...props} dispose={null}>
