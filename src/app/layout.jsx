@@ -1,11 +1,10 @@
 import "./globals.css";
 import { cloudifyUrl } from "../lib/cloudify";
-import { getSiteUrl } from "../lib/seo";
+import { getSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "../lib/seo";
 
 const siteUrl = getSiteUrl();
-const title = "Faizi Ahmed | Full-Stack Web Developer (MERN & Next.js)";
-const description =
-  "Faizi Ahmed is a Full-Stack Web Developer & Team Lead in India specializing in React.js, Next.js, Node.js, Express.js, MongoDB, Three.js, and Linux VPS deployment.";
+const title = SITE_TITLE;
+const description = SITE_DESCRIPTION;
 
 export const metadata = {
   metadataBase: new URL(siteUrl),

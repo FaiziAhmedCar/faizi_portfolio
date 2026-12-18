@@ -9,7 +9,7 @@ import Footer from "../sections/Footer";
 import Experience from "../sections/Experience";
 import PageEffects from "../components/PageEffects";
 import { getPortfolioData } from "../lib/portfolioData";
-import { getSiteUrl } from "../lib/seo";
+import { getSiteUrl, SITE_DESCRIPTION, SITE_TITLE } from "../lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -18,10 +18,11 @@ export async function generateMetadata() {
   return {
     metadataBase: new URL(siteUrl),
     alternates: { canonical: "/" },
-    title: "Faizi Ahmed | Full-Stack Web Developer (MERN & Next.js)",
-    description:
-      "Explore Faizi Ahmed's portfolio — Full-Stack Web Developer & Team Lead building production MERN & Next.js web applications, 3D Three.js sites, and Linux VPS deployments.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     openGraph: {
+      title: SITE_TITLE,
+      description: SITE_DESCRIPTION,
       url: siteUrl,
       images: [
         {
@@ -33,6 +34,8 @@ export async function generateMetadata() {
       ],
     },
     twitter: {
+      title: SITE_TITLE,
+      description: SITE_DESCRIPTION,
       images: [`${siteUrl}/og-image.png`],
     },
   };
